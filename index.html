@@ -1,179 +1,901 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Primary SEO Metadata -->
+  <title>Bhargav B S — Software Engineer & Systems Builder</title>
+  <meta name="title" content="Bhargav B S — Software Engineer & Systems Builder">
+  <meta name="description" content="Visual engineering portfolio of Bhargav B S. Featuring deterministic AST static analysis engines, compiler tooling, C++ algorithms, and applied machine learning systems.">
+  <meta name="keywords" content="Bhargav B S, Software Engineer, AI ML Engineer, Systems Engineer, Python, C++, AST, Static Analysis, Developer Tools">
+  <meta name="author" content="Bhargav B S">
+  <link rel="canonical" href="https://bhargav99bro.github.io/portfolio-website/">
 
-<title>Bhargav B S | Portfolio</title>
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bhargav99bro.github.io/portfolio-website/">
+  <meta property="og:title" content="Bhargav B S — Software Engineer & Systems Builder">
+  <meta property="og:description" content="A visual exhibition of real engineering work, compiler tooling, C++ algorithm systems, and applied machine learning models.">
+  <meta property="og:image" content="https://bhargav99bro.github.io/portfolio-website/assets/images/profile.jpeg">
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+  <!-- Twitter Card -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://bhargav99bro.github.io/portfolio-website/">
+  <meta property="twitter:title" content="Bhargav B S — Software Engineer & Systems Builder">
+  <meta property="twitter:description" content="A visual exhibition of real engineering work, compiler tooling, C++ algorithm systems, and applied machine learning models.">
+  <meta property="twitter:image" content="https://bhargav99bro.github.io/portfolio-website/assets/images/profile.jpeg">
 
+  <!-- Structured Data: Schema.org Person -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Bhargav B S",
+    "url": "https://bhargav99bro.github.io/portfolio-website/",
+    "image": "https://bhargav99bro.github.io/portfolio-website/assets/images/profile.jpeg",
+    "jobTitle": "Software Engineer",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "PES College of Engineering, Mandya"
+    },
+    "sameAs": [
+      "https://github.com/Bhargav99bro",
+      "https://www.linkedin.com/in/bhargav-b-s-916a39340/"
+    ]
+  }
+  </script>
+
+  <!-- Typography & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
+  <!-- Accessibility Skip Link -->
+  <a href="#canvas-main" class="skip-link">Skip to engineering exhibits</a>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-<h2 class="logo">Bhargav</h2>
+  <!-- Custom Cursor Dot (Desktop) -->
+  <div class="custom-cursor-dot" id="custom-cursor-dot"></div>
 
-<ul>
-<li><a href="index.html">Home</a></li>
-<li><a href="#about">About</a></li>
-<li><a href="projects.html">Projects</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
+  <!-- ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== -->
+  <header class="canvas-header">
+    <div class="canvas-container nav-layout">
+      <div class="brand-mark">
+        <a href="index.html" class="brand-text" aria-label="Bhargav B S Home">
+          <span>BHARGAV B S</span>
+        </a>
+        <div class="brand-badge">
+          <span class="pulse-indicator"></span>
+          <span>BUILDING</span>
+        </div>
+      </div>
 
-<button id="theme-toggle">🌙</button>
-</nav>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links-list" id="nav-links-list">
+          <li><a href="#exhibits" class="nav-anchor">Exhibits</a></li>
+          <li><a href="#evidence" class="nav-anchor">Skills by Proof</a></li>
+          <li><a href="#archive" class="nav-anchor">Work Archive</a></li>
+          <li><a href="#story" class="nav-anchor">About</a></li>
+          <li><a href="#contact" class="nav-anchor">Contact</a></li>
+          <li>
+            <a href="assets/resume/bhargav_resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-magnet btn-ghost-warm" style="padding: 6px 16px; font-size: 0.85rem;">
+              <i class="fa-solid fa-file-pdf"></i> Resume
+            </a>
+          </li>
+        </ul>
+      </nav>
 
+      <div class="nav-actions-group">
+        <button class="cmd-btn" id="cmd-trigger-btn" aria-label="Open Command Palette (Ctrl+K)">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>Explore</span>
+          <span class="kbd-tag">⌘K</span>
+        </button>
 
-<!-- HERO -->
-<section class="hero">
+        <button class="theme-switcher-btn" id="theme-switcher-btn" aria-label="Toggle light or dark theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
 
-<div id="particles-js"></div>
+        <button class="mobile-menu-trigger" id="mobile-menu-trigger" aria-label="Toggle navigation menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<div class="hero-content">
+  <!-- ==========================================================================
+       MAIN CANVAS CONTENT
+       ========================================================================== -->
+  <main id="canvas-main">
 
-<div class="hero-text">
-<h1>Hi, I'm Bhargav 👋</h1>
+    <!-- ==========================================================================
+         ACT I: THE CANVAS ENTRANCE (HERO & 3D WEBGL NODE CONSTELLATION)
+         ========================================================================== -->
+    <section class="hero-scene" id="hero">
+      <!-- 3D Three.js WebGL Interactive Canvas -->
+      <div id="threejs-hero-canvas"></div>
 
-<p class="tagline">
-Aspiring AI/ML Engineer building real-world developer tools using Machine Learning and Web Technologies.
-</p>
-<p class="highlight-line">🚀 Built and deployed real-world AI applications</p>
+      <div class="canvas-container hero-layout-grid">
+        <div class="hero-text-column">
+          <div class="hero-eyebrow">
+            <i class="fa-solid fa-terminal"></i> Software Engineer • AI/ML • Systems
+          </div>
 
-<div class="hero-buttons">
-<a href="projects.html" class="btn">Explore My Work</a>
+          <h1 class="hero-headline">
+            BUILDING THINGS<br>THAT SOLVE PROBLEMS.
+          </h1>
 
-<a href="assets/resume/bhargav_resume.pdf" class="btn resume-btn" download>
-Download Resume
-</a>
-</div>
+          <p class="hero-subhead">
+            I build deterministic AST static analysis engines, compiler diagnostics, high-performance algorithm visualizers, and applied machine learning tools.
+          </p>
 
-</div>
+          <div class="hero-cta-cluster">
+            <a href="#exhibits" class="btn-magnet btn-solid-terracotta">
+              <i class="fa-solid fa-arrow-down"></i> Explore Real Exhibits
+            </a>
+            <a href="assets/resume/bhargav_resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-magnet btn-ghost-warm">
+              <i class="fa-solid fa-download"></i> View Resume
+            </a>
+            <a href="https://github.com/Bhargav99bro" target="_blank" rel="noopener noreferrer" class="btn-magnet btn-ghost-warm" aria-label="Visit GitHub Profile">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+          </div>
 
-<div class="hero-image">
-<img src="assets/images/profile.jpeg" alt="Bhargav Profile Photo" class="profile-img">
-</div>
+          <div class="hero-credential-strip">
+            <div class="cred-item"><i class="fa-solid fa-graduation-cap"></i> PES College of Engineering</div>
+            <div class="cred-item"><i class="fa-solid fa-code"></i> Python • C++ • AST • ML</div>
+            <div class="cred-item"><i class="fa-solid fa-location-dot"></i> Karnataka, India</div>
+          </div>
+        </div>
 
-</div>
+        <!-- Hero Exhibit Artifact Card -->
+        <div class="hero-artifact-column">
+          <div class="hero-artifact-card">
+            <div class="artifact-card-header">
+              <span class="artifact-title">Verified Active Systems</span>
+              <span class="artifact-status-pill">● Shipped & Live</span>
+            </div>
 
-</section>
+            <div class="artifact-showcase-list">
+              <a href="#exhibit-01" class="artifact-row">
+                <div class="artifact-row-left">
+                  <div class="artifact-row-icon" style="color: #e05a3e;"><i class="fa-solid fa-brain"></i></div>
+                  <div>
+                    <div class="artifact-row-title">AI Code Quality Analyzer</div>
+                    <div class="artifact-row-tag">Live Streamlit App • AST + scikit-learn</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-right" style="color: var(--text-muted); font-size: 0.85rem;"></i>
+              </a>
 
+              <a href="#exhibit-02" class="artifact-row">
+                <div class="artifact-row-left">
+                  <div class="artifact-row-icon" style="color: #059669;"><i class="fa-solid fa-microchip"></i></div>
+                  <div>
+                    <div class="artifact-row-title">C++ Sorting Visualizer</div>
+                    <div class="artifact-row-tag">ANSI Terminal Frame Engine • Algorithms</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-right" style="color: var(--text-muted); font-size: 0.85rem;"></i>
+              </a>
 
-<!-- ABOUT -->
-<section id="about" class="about">
+              <a href="#exhibit-03" class="artifact-row">
+                <div class="artifact-row-left">
+                  <div class="artifact-row-icon" style="color: #2563eb;"><i class="fa-solid fa-diagram-project"></i></div>
+                  <div>
+                    <div class="artifact-row-title">Codebase Intelligence Engine</div>
+                    <div class="artifact-row-tag">Deterministic Dependency Graph • AST</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-right" style="color: var(--text-muted); font-size: 0.85rem;"></i>
+              </a>
 
-<h2>About Me</h2>
+              <a href="#exhibit-04" class="artifact-row">
+                <div class="artifact-row-left">
+                  <div class="artifact-row-icon" style="color: #7c3aed;"><i class="fa-solid fa-shield-halved"></i></div>
+                  <div>
+                    <div class="artifact-row-title">RECLAIM Revenue Recovery</div>
+                    <div class="artifact-row-tag">Autonomous Payment Recovery • Backend</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-right" style="color: var(--text-muted); font-size: 0.85rem;"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<p>
-I'm a Computer Science student passionate about Artificial Intelligence and Machine Learning. I enjoy solving real-world problems and building impactful software applications.
-</p>
+    <!-- ==========================================================================
+         ACT II: MANIFESTO & PHILOSOPHY
+         ========================================================================== -->
+    <section class="philosophy-section">
+      <div class="canvas-container">
+        <blockquote class="manifesto-quote">
+          "I don't just study software concepts. I build deterministic compilers, AST static analysis engines, memory-efficient algorithm visualizers, and backend workflows to solve tangible bottlenecks."
+        </blockquote>
+        <div class="manifesto-author">— Bhargav B S</div>
+      </div>
+    </section>
 
-<p>
-I have experience in Data Structures, algorithms, and developing projects that combine ML with practical use-cases like code analysis and developer tools.
-</p>
+    <!-- ==========================================================================
+         ACT III: CURATED PROJECT EXHIBITS
+         ========================================================================== -->
+    <section class="exhibits-section" id="exhibits">
+      <div class="canvas-container">
 
-<p>
-Currently, I am focused on building strong projects in AI, ML, and full-stack development while preparing for software engineering roles.
-</p>
+        <div class="exhibits-header">
+          <div class="exhibit-counter-pill">Real Work Gallery</div>
+          <h2 class="exhibit-main-title">Curated Engineering Exhibits</h2>
+          <p class="exhibit-intro">
+            Every project below exists as a real, working system. Explore the architectural flow, engineering decisions, and live demonstrations.
+          </p>
+        </div>
 
-</section>
+        <div class="exhibits-stack">
 
+          <!-- EXHIBIT 01: AI Code Quality Analyzer (PROMINENT LIVE PROJECT CTA) -->
+          <article class="exhibit-canvas-item" id="exhibit-01">
+            <div class="exhibit-top-bar">
+              <span class="exhibit-number">EXHIBIT 01</span>
+              <span class="exhibit-domain-tag" style="background: rgba(224, 90, 62, 0.12); color: #e05a3e;">Applied AI & DevTools</span>
+            </div>
 
-<!-- SKILLS -->
-<section class="skills">
+            <div class="exhibit-grid-split">
+              <div>
+                <h3 class="exhibit-heading">AI Code Quality Analyzer</h3>
+                <div class="exhibit-subheading" style="color: #e05a3e;">Machine Learning & AST-Based Static Analysis Engine</div>
+                <p class="exhibit-body-text">
+                  Automated code review tools often flag basic stylistic conventions while missing deeper structural complexity, nested cognitive load, and maintainability risks.
+                </p>
+                <p class="exhibit-body-text">
+                  I built a dual-layer analysis engine that parses Python source into Abstract Syntax Trees in memory, extracts cyclomatic complexity and Halstead metric vectors, and uses a trained scikit-learn classifier to predict code maintainability.
+                </p>
 
-<h2>Skills</h2>
+                <div class="exhibit-stack-tags">
+                  <span class="stack-tag-pill">Python</span>
+                  <span class="stack-tag-pill">Streamlit</span>
+                  <span class="stack-tag-pill">scikit-learn</span>
+                  <span class="stack-tag-pill">AST Analysis</span>
+                  <span class="stack-tag-pill">Code Metrics</span>
+                </div>
 
-<div class="skills-container">
+                <div class="exhibit-action-buttons">
+                  <a href="https://ai-code-quality-analyzer-m3e3b2eucxjndnhtvwrmyw.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn-magnet btn-live-project">
+                    <span class="live-beacon"></span>
+                    <span>TRY LIVE APP</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                  <a href="https://github.com/Bhargav99bro/AI-Code-Quality-Analyzer" target="_blank" rel="noopener noreferrer" class="btn-magnet btn-ghost-warm">
+                    <i class="fa-brands fa-github"></i> View Source
+                  </a>
+                </div>
+              </div>
 
-<div class="skill"><i class="fa-brands fa-python"></i><p>Python</p></div>
-<div class="skill"><i class="fa-solid fa-code"></i><p>C++</p></div>
-<div class="skill"><i class="fa-solid fa-brain"></i><p>Machine Learning</p></div>
-<div class="skill"><i class="fa-solid fa-diagram-project"></i><p>Data Structures</p></div>
-<div class="skill"><i class="fa-brands fa-html5"></i><p>HTML</p></div>
-<div class="skill"><i class="fa-brands fa-css3-alt"></i><p>CSS</p></div>
-<div class="skill"><i class="fa-brands fa-js"></i><p>JavaScript</p></div>
-<div class="skill"><i class="fa-brands fa-git-alt"></i><p>Git</p></div>
+              <!-- Interactive AST Inspector & Architecture Flow -->
+              <div>
+                <!-- Interactive AST Inspector Simulation -->
+                <div class="ast-inspector-box">
+                  <div class="ast-inspector-header">
+                    <span><i class="fa-solid fa-terminal"></i> IN-MEMORY AST INSPECTOR</span>
+                    <span style="color: #38bdf8;">sub-50ms parse</span>
+                  </div>
+                  <div style="color: #a7f3d0; margin-bottom: 6px;">def evaluate_maintainability(source_ast):</div>
+                  <div style="color: #94a3b8; padding-left: 14px;">tree = ast.parse(source_ast)</div>
+                  <div style="color: #94a3b8; padding-left: 14px;">metrics = compute_cyclomatic_halstead(tree)</div>
+                  <div style="color: #fcd34d; padding-left: 14px;">return classifier.predict(metrics.vector)</div>
 
-</div>
+                  <div class="ast-live-metrics">
+                    <div class="ast-metric-cell">
+                      <span class="ast-metric-label">CYCLOMATIC</span>
+                      <span class="ast-metric-val">1.0 (Clean)</span>
+                    </div>
+                    <div class="ast-metric-cell">
+                      <span class="ast-metric-label">HALSTEAD</span>
+                      <span class="ast-metric-val">142.6 E</span>
+                    </div>
+                    <div class="ast-metric-cell">
+                      <span class="ast-metric-label">PREDICTION</span>
+                      <span class="ast-metric-val" style="color: #10b981;">High Quality</span>
+                    </div>
+                  </div>
+                </div>
 
-</section>
+                <div class="exhibit-steps-flow">
+                  <div class="step-card">
+                    <span class="step-phase-badge">PHASE 01</span>
+                    <div>
+                      <div class="step-content-title">In-Memory AST Parsing</div>
+                      <div class="step-content-desc">Accepts Python source via web UI and parses syntax trees in memory without disk write overhead.</div>
+                    </div>
+                  </div>
+                  <div class="step-card">
+                    <span class="step-phase-badge">PHASE 02</span>
+                    <div>
+                      <div class="step-content-title">Metric Computation</div>
+                      <div class="step-content-desc">Traverses nodes to calculate McCabe cyclomatic complexity, Halstead volume, and nesting depth.</div>
+                    </div>
+                  </div>
+                  <div class="step-card">
+                    <span class="step-phase-badge">PHASE 03</span>
+                    <div>
+                      <div class="step-content-title">ML Classifier Inference</div>
+                      <div class="step-content-desc">Feeds normalized metric vectors to a trained model to predict maintainability class.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
 
+          <!-- EXHIBIT 02: C++ Sorting Visualizer (With Real Screenshots & Interactive Terminal) -->
+          <article class="exhibit-canvas-item" id="exhibit-02">
+            <div class="exhibit-top-bar">
+              <span class="exhibit-number">EXHIBIT 02</span>
+              <span class="exhibit-domain-tag" style="background: rgba(5, 150, 105, 0.12); color: #059669;">Systems & Algorithms (C++)</span>
+            </div>
 
-<!-- FEATURED PROJECT -->
-<section class="featured">
+            <div class="exhibit-grid-split">
+              <div>
+                <h3 class="exhibit-heading">C++ Console Sorting Visualizer</h3>
+                <div class="exhibit-subheading" style="color: #059669;">Algorithm Engine with Real-Time ANSI Terminal Rendering</div>
+                <p class="exhibit-body-text">
+                  Static textbook explanations fail to convey the dynamic memory swaps, partition pivot choices, and recursive stack frames of sorting algorithms.
+                </p>
+                <p class="exhibit-body-text">
+                  I implemented an in-place algorithm engine in modern C++ that renders colored vertical bar charts directly in standard terminal consoles using ANSI escape sequences, tracking exact comparisons and swaps in real time.
+                </p>
 
-<h2>Featured Project</h2>
+                <div class="exhibit-stack-tags">
+                  <span class="stack-tag-pill">C++</span>
+                  <span class="stack-tag-pill">Data Structures</span>
+                  <span class="stack-tag-pill">Algorithms</span>
+                  <span class="stack-tag-pill">ANSI Escape Codes</span>
+                  <span class="stack-tag-pill">Complexity Analysis</span>
+                </div>
 
-<div class="project-highlight">
+                <div class="exhibit-action-buttons">
+                  <a href="https://github.com/Bhargav99bro/sorting-visualizer-cpp" target="_blank" rel="noopener noreferrer" class="btn-magnet btn-solid-ink">
+                    <i class="fa-brands fa-github"></i> View Source
+                  </a>
+                </div>
+              </div>
 
-<h3>🤖 AI Code Quality Analyzer</h3>
+              <!-- Interactive Terminal Player & Verified Screenshots -->
+              <div>
+                <!-- Interactive ANSI Terminal Visualizer Simulation -->
+                <div class="terminal-interactive-preview">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <span><i class="fa-solid fa-terminal"></i> C++ ANSI TERMINAL BUFFER</span>
+                    <span id="sorting-algo-label" style="color: #38bdf8;">QuickSort Active</span>
+                  </div>
 
-<p>
-AI-powered tool that analyzes source code using static analysis and machine learning to detect issues, estimate complexity, and predict code quality.
-</p>
-<p>🔹 Built and deployed a live AI tool for code analysis and quality prediction</p>
+                  <div class="terminal-bars-display" id="terminal-bars-container">
+                    <!-- Injected dynamically by script.js -->
+                  </div>
 
-<p><strong>Tech:</strong> Python, Streamlit, scikit-learn</p>
+                  <div class="terminal-controls-row">
+                    <span>Operations: <b id="terminal-step-counter" style="color: #38bdf8;">0</b> swaps</span>
+                    <button class="terminal-btn-action" id="terminal-step-btn"><i class="fa-solid fa-play"></i> Step Sort</button>
+                  </div>
+                </div>
 
-<div class="project-links">
-<a href="https://ai-code-quality-analyzer-m3e3b2eucxjndnhtvwrmyw.streamlit.app/" target="_blank" class="btn">Live Demo</a>
-<a href="https://github.com/Bhargav99bro/AI-Code-Quality-Analyzer" target="_blank" class="btn">GitHub</a>
-</div>
+                <!-- Verified Screenshots from Repository -->
+                <div class="exhibit-visual-gallery">
+                  <div class="exhibit-image-frame">
+                    <img src="assets/images/projects/sorting1.png" alt="C++ Sorting Visualizer ANSI Terminal Output" loading="lazy">
+                    <div class="image-caption">Repository Screenshot: Active Partition & Pivot Selection</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
 
-</div>
+          <!-- EXHIBIT 03: Codebase Intelligence Engine -->
+          <article class="exhibit-canvas-item" id="exhibit-03">
+            <div class="exhibit-top-bar">
+              <span class="exhibit-number">EXHIBIT 03</span>
+              <span class="exhibit-domain-tag" style="background: rgba(37, 99, 235, 0.12); color: #2563eb;">Compiler Tools & Static Analysis</span>
+            </div>
 
-</section>
+            <div class="exhibit-grid-split">
+              <div>
+                <h3 class="exhibit-heading">Codebase Intelligence Engine</h3>
+                <div class="exhibit-subheading" style="color: #2563eb;">Deterministic Codebase Analysis & Graph Diagnostics Platform</div>
+                <p class="exhibit-body-text">
+                  In growing software repositories, circular module couplings and unmonitored structural entropy lead to cascading regressions during refactoring.
+                </p>
+                <p class="exhibit-body-text">
+                  I engineered a production-hardened platform that indexes multi-module Python codebases, resolves intra-module symbol references, and builds deterministic directed dependency graphs to detect circular import chains and architectural smells.
+                </p>
 
+                <div class="exhibit-stack-tags">
+                  <span class="stack-tag-pill">Python</span>
+                  <span class="stack-tag-pill">FastAPI</span>
+                  <span class="stack-tag-pill">TypeScript</span>
+                  <span class="stack-tag-pill">AST Parsing</span>
+                  <span class="stack-tag-pill">Graph Algorithms</span>
+                  <span class="stack-tag-pill">Docker</span>
+                </div>
 
-<!-- GITHUB -->
-<section class="github">
+                <div class="exhibit-action-buttons">
+                  <a href="https://github.com/Bhargav99bro/codebase-intelligence-engine" target="_blank" rel="noopener noreferrer" class="btn-magnet btn-solid-ink">
+                    <i class="fa-brands fa-github"></i> View Source
+                  </a>
+                </div>
+              </div>
 
-<h2>GitHub</h2>
+              <div>
+                <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; margin-bottom: 14px; text-transform: uppercase; color: var(--text-muted);">
+                  Architectural Pipeline
+                </div>
+                <div class="exhibit-steps-flow">
+                  <div class="step-card">
+                    <span class="step-phase-badge">PHASE 01</span>
+                    <div>
+                      <div class="step-content-title">Recursive Repository Indexer</div>
+                      <div class="step-content-desc">Traverses directory trees, filtering AST-parseable Python source modules.</div>
+                    </div>
+                  </div>
+                  <div class="step-card">
+                    <span class="step-phase-badge">PHASE 02</span>
+                    <div>
+                      <div class="step-content-title">Symbol Call Graph Resolution</div>
+                      <div class="step-content-desc">Extracts function definitions, classes, global symbols, and inter-module imports.</div>
+                    </div>
+                  </div>
+                  <div class="step-card">
+                    <span class="step-phase-badge">PHASE 03</span>
+                    <div>
+                      <div class="step-content-title">Directed Dependency Graph</div>
+                      <div class="step-content-desc">Builds directed import graphs and runs cycle detection algorithms to flag circular coupling.</div>
+                    </div>
+                  </div>
+                  <div class="step-card">
+                    <span class="step-phase-badge">PHASE 04</span>
+                    <div>
+                      <div class="step-content-title">Structured Health Reports</div>
+                      <div class="step-content-desc">Outputs structured JSON reports and diagnostics suitable for CI/CD pipelines.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
 
-<p>Explore my projects, including AI tools, ML models, and developer applications.</p>
+          <!-- EXHIBIT 04: RECLAIM Revenue Recovery -->
+          <article class="exhibit-canvas-item" id="exhibit-04">
+            <div class="exhibit-top-bar">
+              <span class="exhibit-number">EXHIBIT 04</span>
+              <span class="exhibit-domain-tag" style="background: rgba(124, 58, 237, 0.12); color: #7c3aed;">Backend & Autonomous Workflows</span>
+            </div>
 
-<a href="https://github.com/Bhargav99bro" target="_blank" class="btn">
-Visit My GitHub
-</a>
+            <div class="exhibit-grid-split">
+              <div>
+                <h3 class="exhibit-heading">RECLAIM: Revenue Recovery Agent</h3>
+                <div class="exhibit-subheading" style="color: #7c3aed;">Autonomous Payment Dropoff Recovery & Transaction Workflow Engine</div>
+                <p class="exhibit-body-text">
+                  Failed and dropped payment transactions in e-commerce cause revenue loss for merchants and introduce friction into the checkout lifecycle.
+                </p>
+                <p class="exhibit-body-text">
+                  I engineered an autonomous revenue recovery backend in Python that analyzes transaction dropoffs, enforces deterministic safety policy guardrails, and executes automated recovery workflows with payment links while maintaining strict transaction ledger integrity.
+                </p>
 
-</section>
+                <div class="exhibit-stack-tags">
+                  <span class="stack-tag-pill">Python</span>
+                  <span class="stack-tag-pill">Backend Architecture</span>
+                  <span class="stack-tag-pill">Payment Workflows</span>
+                  <span class="stack-tag-pill">SQLite</span>
+                  <span class="stack-tag-pill">Safety Guardrails</span>
+                </div>
 
+                <div class="exhibit-action-buttons">
+                  <a href="https://github.com/Bhargav99bro/RECLAIM" target="_blank" rel="noopener noreferrer" class="btn-magnet btn-solid-ink">
+                    <i class="fa-brands fa-github"></i> View Source
+                  </a>
+                </div>
+              </div>
 
-<!-- CONTACT -->
-<section id="contact" class="contact">
+              <div>
+                <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; margin-bottom: 14px; text-transform: uppercase; color: var(--text-muted);">
+                  Architectural Pipeline
+                </div>
+                <div class="exhibit-steps-flow">
+                  <div class="step-card">
+                    <span class="step-phase-badge">PHASE 01</span>
+                    <div>
+                      <div class="step-content-title">Dropoff Ingestion</div>
+                      <div class="step-content-desc">Captures failed transaction events, dropoff points, and checkout payload metadata.</div>
+                    </div>
+                  </div>
+                  <div class="step-card">
+                    <span class="step-phase-badge">PHASE 02</span>
+                    <div>
+                      <div class="step-content-title">Policy & Guardrails Evaluation</div>
+                      <div class="step-content-desc">Evaluates recovery eligibility against deterministic safety policies and retry limits.</div>
+                    </div>
+                  </div>
+                  <div class="step-card">
+                    <span class="step-phase-badge">PHASE 03</span>
+                    <div>
+                      <div class="step-content-title">Recovery Dispatch</div>
+                      <div class="step-content-desc">Generates dynamic payment recovery links and triggers automated customer recovery actions.</div>
+                    </div>
+                  </div>
+                  <div class="step-card">
+                    <span class="step-phase-badge">PHASE 04</span>
+                    <div>
+                      <div class="step-content-title">Ledger State Resolution</div>
+                      <div class="step-content-desc">Updates database state and records transaction resolution events in the accounting log.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
 
-<h2>Contact</h2>
+        </div>
+      </div>
+    </section>
 
-<p>Email: bhargavpes9880@gmail.com</p>
-<p>GitHub: github.com/Bhargav99bro</p>
-<p>LinkedIn: linkedin.com/in/www.linkedin.com/in/bhargav-b-s-916a39340</p>
+    <!-- ==========================================================================
+         ACT IV: SKILLS PROVED BY EVIDENCE
+         ========================================================================== -->
+    <section class="skills-evidence-section" id="evidence">
+      <div class="canvas-container">
 
-</section>
+        <div class="exhibits-header">
+          <div class="exhibit-counter-pill">Proof Over Claims</div>
+          <h2 class="exhibit-main-title">Skills Proved Through Real Code</h2>
+          <p class="exhibit-intro">
+            Instead of presenting an unsubstantiated checklist of technologies, here is the exact codebase evidence where each language, tool, and concept was applied.
+          </p>
+        </div>
 
+        <div class="evidence-grid">
 
-<!-- SCRIPTS -->
-<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+          <div class="evidence-card">
+            <div>
+              <div class="evidence-domain-label">Core Language & AST</div>
+              <h3 class="evidence-skill-name">Python</h3>
+              <p class="evidence-desc">
+                AST node traversal, symbol call graph extraction, cyclomatic metric computation, scikit-learn model training, and autonomous payment workflow backends.
+              </p>
+            </div>
+            <div class="evidence-projects-list">
+              <span class="evidence-proj-pill">AI Code Quality Analyzer</span>
+              <span class="evidence-proj-pill">Codebase Intelligence Engine</span>
+              <span class="evidence-proj-pill">RECLAIM</span>
+            </div>
+          </div>
 
-<script>
-particlesJS("particles-js", {
-particles: {
-number: { value: 80 },
-size: { value: 3 },
-move: { speed: 1 },
-line_linked: { enable: true },
-color: { value: "#00ffff" }
-}
-});
-</script>
+          <div class="evidence-card">
+            <div>
+              <div class="evidence-domain-label">Systems & Memory</div>
+              <h3 class="evidence-skill-name">C++</h3>
+              <p class="evidence-desc">
+                Contiguous array buffers, in-place memory swaps, ANSI escape sequence terminal rendering, and empirical vs theoretical Big-O complexity tracking.
+              </p>
+            </div>
+            <div class="evidence-projects-list">
+              <span class="evidence-proj-pill">C++ Sorting Visualizer</span>
+            </div>
+          </div>
 
-<script src="js/script.js"></script>
+          <div class="evidence-card">
+            <div>
+              <div class="evidence-domain-label">Applied AI & Predictive Models</div>
+              <h3 class="evidence-skill-name">Machine Learning</h3>
+              <p class="evidence-desc">
+                Structural feature vector engineering from AST metrics, Decision Tree / Random Forest classification pipelines, and maintainability scoring.
+              </p>
+            </div>
+            <div class="evidence-projects-list">
+              <span class="evidence-proj-pill">AI Code Quality Analyzer</span>
+            </div>
+          </div>
 
+          <div class="evidence-card">
+            <div>
+              <div class="evidence-domain-label">Compiler Tools</div>
+              <h3 class="evidence-skill-name">Static Analysis & Graphs</h3>
+              <p class="evidence-desc">
+                Grammatical syntax tree parsing, Halstead metric calculation, cyclomatic complexity calculations, and directed graph cycle detection for circular imports.
+              </p>
+            </div>
+            <div class="evidence-projects-list">
+              <span class="evidence-proj-pill">Codebase Intelligence Engine</span>
+            </div>
+          </div>
+
+          <div class="evidence-card">
+            <div>
+              <div class="evidence-domain-label">Backend Architecture</div>
+              <h3 class="evidence-skill-name">System Design & Backends</h3>
+              <p class="evidence-desc">
+                FastAPI, transaction recovery pipelines, database persistence, and deterministic state management with safety policy guardrails.
+              </p>
+            </div>
+            <div class="evidence-projects-list">
+              <span class="evidence-proj-pill">RECLAIM</span>
+              <span class="evidence-proj-pill">Codebase Intelligence Engine</span>
+            </div>
+          </div>
+
+          <div class="evidence-card">
+            <div>
+              <div class="evidence-domain-label">Interfaces & DOM</div>
+              <h3 class="evidence-skill-name">JavaScript (ES6+) & WebGL</h3>
+              <p class="evidence-desc">
+                Three.js 3D WebGL node constellations, Lenis smooth scrolling physics, GSAP animations, dynamic GitHub API synchronizer, and command palette navigation.
+              </p>
+            </div>
+            <div class="evidence-projects-list">
+              <span class="evidence-proj-pill">Portfolio Canvas System</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         ACT V: DYNAMIC GITHUB WORK ARCHIVE
+         ========================================================================== -->
+    <section class="archive-section" id="archive">
+      <div class="canvas-container">
+
+        <div class="exhibits-header">
+          <div class="exhibit-counter-pill">Source of Truth: GitHub Topic "portfolio"</div>
+          <h2 class="exhibit-main-title">Public Work & Repository Archive</h2>
+          <p class="exhibit-intro">
+            Directly connected to <a href="https://github.com/Bhargav99bro" target="_blank" style="text-decoration: underline; color: var(--accent-terracotta);">github.com/Bhargav99bro</a>. When I push a new project tagged with the <code style="font-family: var(--font-mono); background: var(--bg-surface-warm); padding: 2px 6px; border-radius: 4px;">portfolio</code> topic, it surfaces here automatically.
+          </p>
+        </div>
+
+        <div class="archive-filter-bar">
+          <div class="archive-pills" id="archive-pills">
+            <button class="archive-pill active" data-filter="all">All Projects</button>
+            <button class="archive-pill" data-filter="aiml">AI & ML</button>
+            <button class="archive-pill" data-filter="systems">Systems & C++</button>
+          </div>
+
+          <div class="archive-search-box">
+            <i class="fa-solid fa-magnifying-glass" style="color: var(--text-muted);"></i>
+            <input type="text" id="archive-search-input" placeholder="Search repositories..." aria-label="Search repositories">
+          </div>
+        </div>
+
+        <div id="github-archive-sync-badge" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 24px;">
+          <!-- Injected dynamically by script.js -->
+        </div>
+
+        <div class="archive-grid" id="archive-grid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         ACT VI: THE HUMAN STORY (ABOUT)
+         ========================================================================== -->
+    <section class="about-human-section" id="story">
+      <div class="canvas-container">
+        <div class="about-human-grid">
+
+          <div style="text-align: center;">
+            <div class="about-avatar-box">
+              <img src="assets/images/profile.jpeg" alt="Bhargav B S Profile Photo" class="about-avatar-img">
+            </div>
+            <h3 style="font-size: 1.5rem; margin-top: 16px; margin-bottom: 4px;">Bhargav B S</h3>
+            <div class="mono-meta" style="color: var(--accent-terracotta);">Software Engineer • AI / ML</div>
+            <div style="font-size: 0.88rem; color: var(--text-muted); margin-top: 8px;">PES College of Engineering, Mandya</div>
+          </div>
+
+          <div class="about-story-card">
+            <div class="mono-meta" style="color: var(--accent-terracotta); margin-bottom: 8px;">The Trajectory</div>
+            <h2 class="about-story-title">Curiosity, Code, and Real Systems</h2>
+
+            <p class="about-story-p">
+              I am a Computer Science & Engineering undergraduate specializing in Artificial Intelligence & Machine Learning at PES College of Engineering. My core drive is understanding how software works from the ground up — from compiler Abstract Syntax Trees and memory layout to training applied machine learning models.
+            </p>
+            <p class="about-story-p">
+              Rather than building trivial clones, I focus on projects that solve concrete technical friction: static code quality scoring tools, dependency cycle analyzers, memory-efficient terminal visualizers in C++, and autonomous transaction recovery backends.
+            </p>
+            <p class="about-story-p">
+              I am actively preparing for full-time Software Engineer, SDE, AI/ML, and Systems roles where I can contribute to high-impact production engineering teams.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         ACT VII: FINAL SCENE — GET IN TOUCH / LET'S BUILD
+         ========================================================================== -->
+    <section class="contact-canvas-section" id="contact">
+      <div class="canvas-container">
+
+        <div class="contact-scene-canvas">
+          <!-- Ambient Background Elements -->
+          <div class="contact-bg-glow glow-terracotta"></div>
+          <div class="contact-bg-glow glow-cobalt"></div>
+          <div class="contact-grid-lines"></div>
+
+          <!-- Top Telemetry Header -->
+          <div class="contact-scene-top">
+            <div class="contact-scene-tag">
+              <span class="pulse-indicator"></span>
+              <span>FINAL SCENE • ACT 07</span>
+            </div>
+            <div class="contact-status-badge">
+              <i class="fa-solid fa-bolt"></i> OPEN FOR FULL-TIME SDE / AI / SYSTEMS ROLES
+            </div>
+          </div>
+
+          <!-- Main Editorial Layout -->
+          <div class="contact-scene-main-grid">
+
+            <!-- Left Column: Big Statement & Conversation Prompts -->
+            <div class="contact-editorial-col">
+              <h2 class="contact-giant-headline">
+                LET'S BUILD<br>
+                <span>SOMETHING USEFUL.</span>
+              </h2>
+
+              <p class="contact-editorial-sub">
+                Every project in this exhibition started with a question: <em>how does this work under the hood, and can we engineer a better solution?</em>
+              </p>
+
+              <div class="contact-prompts-list">
+                <div class="contact-prompt-item">
+                  <i class="fa-solid fa-arrow-right contact-prompt-icon"></i>
+                  <span>Have an engineering opening on your team?</span>
+                </div>
+                <div class="contact-prompt-item">
+                  <i class="fa-solid fa-arrow-right contact-prompt-icon"></i>
+                  <span>Want to collaborate on AST compilers or systems?</span>
+                </div>
+                <div class="contact-prompt-item">
+                  <i class="fa-solid fa-arrow-right contact-prompt-icon"></i>
+                  <span>Want to discuss software architecture & ML?</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Interactive Contact Action Cards -->
+            <div class="contact-action-cards-col">
+
+              <!-- Direct Email Primary Card -->
+              <div class="contact-action-card primary-email-card">
+                <div class="card-action-header">
+                  <div class="card-action-icon" style="background: rgba(224, 90, 62, 0.2); color: #ff6b4a;">
+                    <i class="fa-solid fa-envelope"></i>
+                  </div>
+                  <span class="mono-meta" style="color: #ff6b4a; font-weight: 700;">PRIMARY CHANNEL</span>
+                </div>
+
+                <div class="card-action-title">Direct Email</div>
+                <div class="card-action-value mono-meta">bhargavpes9880@gmail.com</div>
+                <p class="card-action-desc">
+                  Fastest way to reach me for job inquiries, technical discussions, or collaboration proposals.
+                </p>
+
+                <div class="card-action-btn-row">
+                  <a href="mailto:bhargavpes9880@gmail.com" class="btn-magnet btn-solid-terracotta" style="flex: 1;">
+                    <i class="fa-solid fa-paper-plane"></i> Send Email
+                  </a>
+                  <button class="btn-magnet btn-ghost-warm copy-btn-card" id="copy-email-trigger" aria-label="Copy email address to clipboard">
+                    <i class="fa-regular fa-copy"></i> <span id="copy-email-text">Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Professional Network Cards Grid -->
+              <div class="contact-sub-cards-grid">
+
+                <!-- LinkedIn Card -->
+                <a href="https://www.linkedin.com/in/bhargav-b-s-916a39340/" target="_blank" rel="noopener noreferrer" class="contact-action-card sub-card">
+                  <div class="sub-card-top">
+                    <div class="card-action-icon" style="background: rgba(37, 99, 235, 0.2); color: #60a5fa;">
+                      <i class="fa-brands fa-linkedin-in"></i>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square sub-card-arrow"></i>
+                  </div>
+                  <div class="card-action-title">LinkedIn</div>
+                  <div class="card-action-value mono-meta">bhargav-b-s-916a39340</div>
+                  <p class="card-action-desc">Connect for career opportunities and professional network.</p>
+                </a>
+
+                <!-- GitHub Card -->
+                <a href="https://github.com/Bhargav99bro" target="_blank" rel="noopener noreferrer" class="contact-action-card sub-card">
+                  <div class="sub-card-top">
+                    <div class="card-action-icon" style="background: rgba(255, 255, 255, 0.1); color: #ffffff;">
+                      <i class="fa-brands fa-github"></i>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square sub-card-arrow"></i>
+                  </div>
+                  <div class="card-action-title">GitHub</div>
+                  <div class="card-action-value mono-meta">Bhargav99bro</div>
+                  <p class="card-action-desc">Explore complete source code, repositories, and commits.</p>
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Bottom Signature Watermark -->
+          <div class="contact-scene-bottom">
+            <div class="contact-signature-block">
+              <div class="signature-name">BHARGAV B S</div>
+              <div class="signature-sub mono-meta">SOFTWARE ENGINEER • PES COLLEGE OF ENGINEERING • 2026</div>
+            </div>
+            <div class="contact-back-to-top">
+              <a href="#hero" class="btn-magnet btn-ghost-warm" style="font-size: 0.82rem; padding: 8px 16px; color: #ffffff; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.05);">
+                <i class="fa-solid fa-arrow-up"></i> Return to Top
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="canvas-footer">
+    <div class="canvas-container footer-row">
+      <div>
+        <span>Bhargav B S &copy; 2026. Built with Vanilla CSS tokens, WebGL & ES6+.</span>
+      </div>
+      <div style="display: flex; gap: 20px;">
+        <span>PES College of Engineering</span>
+        <span>Karnataka, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       COMMAND PALETTE (CTRL+K / ⌘K)
+       ========================================================================== -->
+  <div class="cmd-modal-backdrop" id="cmd-modal-backdrop" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-modal-window">
+      <div class="cmd-input-bar">
+        <i class="fa-solid fa-terminal" style="color: var(--accent-terracotta);"></i>
+        <input type="text" id="cmd-input-field" class="cmd-input-field" placeholder="Jump to exhibit, section, or link..." autocomplete="off">
+        <span class="kbd-tag">ESC</span>
+      </div>
+      <div class="cmd-list-items" id="cmd-list-items">
+        <!-- Injected dynamically by script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- External Creative Libraries -->
+  <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Core Scripts -->
+  <script src="js/projects-data.js"></script>
+  <script src="js/github-service.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>

@@ -1,44 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work Archive & Projects — Bhargav B S</title>
+  <meta name="description" content="Verified software projects, compiler static analyzers, and machine learning systems built by Bhargav B S.">
+  <link rel="canonical" href="https://bhargav99bro.github.io/portfolio-website/projects.html">
 
-<title>Projects</title>
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Work Archive & Projects — Bhargav B S">
+  <meta property="og:description" content="Verified software projects, compiler static analyzers, and machine learning systems built by Bhargav B S.">
+  <meta property="og:image" content="https://bhargav99bro.github.io/portfolio-website/assets/images/profile.jpeg">
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Typography & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-<link rel="stylesheet" href="css/style.css">
-
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
+  <a href="#canvas-main" class="skip-link">Skip to main archive</a>
 
-<nav class="navbar">
+  <header class="canvas-header">
+    <div class="canvas-container nav-layout">
+      <div class="brand-mark">
+        <a href="index.html" class="brand-text" aria-label="Bhargav B S Home">
+          <span>BHARGAV B S</span>
+        </a>
+        <div class="brand-badge">
+          <span class="pulse-indicator"></span>
+          <span>ARCHIVE</span>
+        </div>
+      </div>
 
-<h2 class="logo">Bhargav</h2>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links-list" id="nav-links-list">
+          <li><a href="index.html" class="nav-anchor">Home</a></li>
+          <li><a href="projects.html" class="nav-anchor active">Projects</a></li>
+          <li><a href="index.html#exhibits" class="nav-anchor">Exhibits</a></li>
+          <li><a href="index.html#evidence" class="nav-anchor">Skills</a></li>
+          <li><a href="index.html#story" class="nav-anchor">About</a></li>
+          <li><a href="index.html#contact" class="nav-anchor">Contact</a></li>
+          <li>
+            <a href="assets/resume/bhargav_resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-magnet btn-ghost-warm" style="padding: 6px 16px; font-size: 0.85rem;">
+              <i class="fa-solid fa-file-pdf"></i> Resume
+            </a>
+          </li>
+        </ul>
+      </nav>
 
-<ul>
-<li><a href="index.html">Home</a></li>
-<li><a href="index.html#about">About</a></li>
-<li><a href="projects.html">Projects</a></li>
-<li><a href="index.html#contact">Contact</a></li>
-</ul>
+      <div class="nav-actions-group">
+        <button class="cmd-btn" id="cmd-trigger-btn" aria-label="Open Command Palette (Ctrl+K)">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>Explore</span>
+          <span class="kbd-tag">⌘K</span>
+        </button>
 
-<button id="theme-toggle">🌙</button>
+        <button class="theme-switcher-btn" id="theme-switcher-btn" aria-label="Toggle light or dark theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
 
-</nav>
+        <button class="mobile-menu-trigger" id="mobile-menu-trigger" aria-label="Toggle navigation menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
 
+  <main id="canvas-main" style="padding-top: 60px; padding-bottom: 100px;">
+    <div class="canvas-container">
 
-<h1 class="project-title">My Projects</h1>
+      <div class="exhibits-header">
+        <div class="exhibit-counter-pill">Work & Systems Index</div>
+        <h1 class="exhibit-main-title">Projects & Repository Archive</h1>
+        <p class="exhibit-intro">
+          Verified completed software systems and public GitHub repositories by Bhargav B S.
+        </p>
+      </div>
 
-<div class="projects-container"></div>
+      <div class="archive-filter-bar">
+        <div class="archive-pills" id="archive-pills">
+          <button class="archive-pill active" data-filter="all">All Projects</button>
+          <button class="archive-pill" data-filter="aiml">AI & ML</button>
+          <button class="archive-pill" data-filter="systems">Systems & C++</button>
+        </div>
 
+        <div class="archive-search-box">
+          <i class="fa-solid fa-magnifying-glass" style="color: var(--text-muted);"></i>
+          <input type="text" id="archive-search-input" placeholder="Search repositories..." aria-label="Search repositories">
+        </div>
+      </div>
 
-<script src="js/script.js"></script>
+      <div id="github-archive-sync-badge" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 24px;">
+        <!-- Injected dynamically -->
+      </div>
 
+      <div class="archive-grid" id="archive-grid">
+        <!-- Rendered by script.js -->
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="canvas-footer">
+    <div class="canvas-container footer-row">
+      <div>
+        <span>Bhargav B S &copy; 2026. Built with Vanilla CSS tokens & ES6+.</span>
+      </div>
+      <div style="display: flex; gap: 20px;">
+        <span>PES College of Engineering</span>
+        <span>Karnataka, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal -->
+  <div class="cmd-modal-backdrop" id="cmd-modal-backdrop" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-modal-window">
+      <div class="cmd-input-bar">
+        <i class="fa-solid fa-terminal" style="color: var(--accent-terracotta);"></i>
+        <input type="text" id="cmd-input-field" class="cmd-input-field" placeholder="Jump to exhibit, section, or link..." autocomplete="off">
+        <span class="kbd-tag">ESC</span>
+      </div>
+      <div class="cmd-list-items" id="cmd-list-items"></div>
+    </div>
+  </div>
+
+  <!-- External Creative Libraries -->
+  <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Core Scripts -->
+  <script src="js/projects-data.js"></script>
+  <script src="js/github-service.js"></script>
+  <script src="js/script.js"></script>
 </body>
-
 </html>

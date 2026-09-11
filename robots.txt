@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bhargav99bro.github.io/portfolio-website/sitemap.xml
