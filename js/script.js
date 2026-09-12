@@ -3,8 +3,8 @@
  * Creative Interactive Engine for Bhargav B S Portfolio Canvas
  *
  * Capabilities:
- * - Three.js WebGL 3D Interactive Node Constellation (Hero Scene)
- * - Lenis Smooth Scrolling Physics + GSAP ScrollTrigger Storytelling
+ * - Three.js WebGL 3D Interactive Node Constellation (Hero Scene, Mobile-Optimized)
+ * - Lenis Smooth Scrolling Physics (Desktop) + GSAP ScrollTrigger Storytelling
  * - Dynamic Section-to-Section Atmosphere Transitions
  * - Interactive C++ ANSI Terminal Sorting Algorithm Player
  * - Subtle Magnetic Desktop Cursor Dot
@@ -12,6 +12,7 @@
  * - Command Palette (⌘K / Ctrl+K)
  * - Theme Switcher (Warm Editorial Light & Obsidian Dark)
  * - 1-Click Clipboard Email Copy
+ * - Accessible Mobile Drawer Navigation with Safe Areas & Scroll Locking
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -62,7 +63,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   // ==========================================================================
-  // 2. LENIS SMOOTH SCROLL & GSAP SYNC
+  // 2. LENIS SMOOTH SCROLL & GSAP SYNC (DESKTOP ONLY)
   // ==========================================================================
   let lenisInstance = null;
 
@@ -80,7 +81,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
 
       function raf(time) {
-        lenisInstance.raf(time);
+        if (lenisInstance) lenisInstance.raf(time);
         requestAnimationFrame(raf);
       }
       requestAnimationFrame(raf);
@@ -89,7 +90,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         lenisInstance.on('scroll', ScrollTrigger.update);
         gsap.ticker.add((time) => {
-          lenisInstance.raf(time * 1000);
+          if (lenisInstance) lenisInstance.raf(time * 1000);
         });
         gsap.ticker.lagSmoothing(0);
       }
@@ -99,40 +100,63 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   // ==========================================================================
-  // 3. THREE.JS 3D WEBGL NODE CONSTELLATION (HERO SCENE)
+  // 3. THREE.JS 3D WEBGL NODE CONSTELLATION (HERO SCENE, RESPONSIVE & ADAPTIVE)
   // ==========================================================================
   const threeHeroContainer = document.getElementById('threejs-hero-canvas');
 
   if (threeHeroContainer && typeof THREE !== 'undefined' && !prefersReducedMotion) {
     try {
+      const isMobile = window.innerWidth < 768;
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(
         55,
-        threeHeroContainer.offsetWidth / threeHeroContainer.offsetHeight,
+        threeHeroContainer.offsetWidth / (threeHeroContainer.offsetHeight || window.innerHeight),
         0.1,
         1000
       );
-      camera.position.z = 28;
+      camera.position.z = isMobile ? 32 : 28;
 
-      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
-      renderer.setSize(threeHeroContainer.offsetWidth, threeHeroContainer.offsetHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: !isMobile,
+        powerPreference: isMobile ? 'default' : 'high-performance'
+      });
+
+      const updateRendererDimensions = () => {
+        const width = threeHeroContainer.offsetWidth || window.innerWidth;
+        const height = threeHeroContainer.offsetHeight || window.innerHeight;
+        const mobileView = window.innerWidth < 768;
+        const maxDPR = mobileView ? 1.5 : 2;
+
+        camera.aspect = width / height;
+        camera.position.z = mobileView ? 32 : 28;
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDPR));
+      };
+
+      updateRendererDimensions();
       threeHeroContainer.appendChild(renderer.domElement);
 
-      // Constellation Nodes Geometry
-      const nodeCount = 55;
+      // Constellation Nodes Geometry - Adaptive count based on device power
+      const nodeCount = isMobile ? 26 : 55;
       const positions = new Float32Array(nodeCount * 3);
       const velocities = [];
 
+      const xSpread = isMobile ? 24 : 44;
+      const ySpread = isMobile ? 32 : 26;
+      const zSpread = isMobile ? 12 : 16;
+
       for (let i = 0; i < nodeCount; i++) {
-        positions[i * 3] = (Math.random() - 0.5) * 44;
-        positions[i * 3 + 1] = (Math.random() - 0.5) * 26;
-        positions[i * 3 + 2] = (Math.random() - 0.5) * 16;
+        positions[i * 3] = (Math.random() - 0.5) * xSpread;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * ySpread;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * zSpread;
 
         velocities.push({
-          x: (Math.random() - 0.5) * 0.015,
-          y: (Math.random() - 0.5) * 0.015,
-          z: (Math.random() - 0.5) * 0.012
+          x: (Math.random() - 0.5) * (isMobile ? 0.01 : 0.015),
+          y: (Math.random() - 0.5) * (isMobile ? 0.01 : 0.015),
+          z: (Math.random() - 0.5) * (isMobile ? 0.008 : 0.012)
         });
       }
 
@@ -143,7 +167,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const isInitialDark = document.body.classList.contains('dark-theme');
       const pointMaterial = new THREE.PointsMaterial({
         color: isInitialDark ? 0xff6b4a : 0xe05a3e,
-        size: 0.65,
+        size: isMobile ? 0.55 : 0.65,
         transparent: true,
         opacity: isInitialDark ? 0.75 : 0.55
       });
@@ -155,10 +179,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       const lineMaterial = new THREE.LineBasicMaterial({
         color: isInitialDark ? 0xffffff : 0x171717,
         transparent: true,
-        opacity: isInitialDark ? 0.07 : 0.05
+        opacity: isInitialDark ? 0.08 : 0.05
       });
 
-      const maxConnections = 120;
+      const maxConnections = isMobile ? 45 : 120;
       const linePositions = new Float32Array(maxConnections * 6);
       const lineGeometry = new THREE.BufferGeometry();
       lineGeometry.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
@@ -172,20 +196,28 @@ document.addEventListener('DOMContentLoaded', async () => {
       let targetX = 0;
       let targetY = 0;
 
-      window.addEventListener('mousemove', (e) => {
-        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-      });
+      if (!isTouchDevice) {
+        window.addEventListener('mousemove', (e) => {
+          mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
+      }
 
       threeSceneUpdateTheme = (isDark) => {
         pointMaterial.color.setHex(isDark ? 0xff6b4a : 0xe05a3e);
         pointMaterial.opacity = isDark ? 0.75 : 0.55;
         lineMaterial.color.setHex(isDark ? 0xffffff : 0x171717);
-        lineMaterial.opacity = isDark ? 0.07 : 0.05;
+        lineMaterial.opacity = isDark ? 0.08 : 0.05;
       };
 
-      // Animation Loop with Visibility Optimization
+      // Animation Loop with Visibility & Tab Optimization
       let isHeroVisible = true;
+      let isTabVisible = document.visibilityState === 'visible';
+
+      document.addEventListener('visibilitychange', () => {
+        isTabVisible = document.visibilityState === 'visible';
+      });
+
       const heroObserver = new IntersectionObserver((entries) => {
         isHeroVisible = entries[0].isIntersecting;
       }, { threshold: 0.05 });
@@ -195,26 +227,32 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       function animateThree() {
         requestAnimationFrame(animateThree);
-        if (!isHeroVisible) return;
+        if (!isHeroVisible || !isTabVisible) return;
 
         // Smooth camera dampening
-        targetX += (mouseX * 2.5 - targetX) * 0.04;
-        targetY += (-mouseY * 2.0 - targetY) * 0.04;
-        camera.position.x = targetX;
-        camera.position.y = targetY;
-        camera.lookAt(scene.position);
+        if (!isTouchDevice) {
+          targetX += (mouseX * 2.5 - targetX) * 0.04;
+          targetY += (-mouseY * 2.0 - targetY) * 0.04;
+          camera.position.x = targetX;
+          camera.position.y = targetY;
+          camera.lookAt(scene.position);
+        }
 
         const pos = particlesGeometry.attributes.position.array;
         let lineIdx = 0;
+        const xLimit = isMobile ? 12 : 22;
+        const yLimit = isMobile ? 16 : 13;
+        const zLimit = isMobile ? 6 : 8;
+        const maxDist = isMobile ? 7.0 : 8.5;
 
         for (let i = 0; i < nodeCount; i++) {
           pos[i * 3] += velocities[i].x;
           pos[i * 3 + 1] += velocities[i].y;
           pos[i * 3 + 2] += velocities[i].z;
 
-          if (pos[i * 3] > 22 || pos[i * 3] < -22) velocities[i].x *= -1;
-          if (pos[i * 3 + 1] > 13 || pos[i * 3 + 1] < -13) velocities[i].y *= -1;
-          if (pos[i * 3 + 2] > 8 || pos[i * 3 + 2] < -8) velocities[i].z *= -1;
+          if (pos[i * 3] > xLimit || pos[i * 3] < -xLimit) velocities[i].x *= -1;
+          if (pos[i * 3 + 1] > yLimit || pos[i * 3 + 1] < -yLimit) velocities[i].y *= -1;
+          if (pos[i * 3 + 2] > zLimit || pos[i * 3 + 2] < -zLimit) velocities[i].z *= -1;
 
           for (let j = i + 1; j < nodeCount; j++) {
             const dx = pos[i * 3] - pos[j * 3];
@@ -222,7 +260,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const dz = pos[i * 3 + 2] - pos[j * 3 + 2];
             const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
 
-            if (dist < 8.5 && lineIdx < maxConnections) {
+            if (dist < maxDist && lineIdx < maxConnections) {
               linePositions[lineIdx * 6] = pos[i * 3];
               linePositions[lineIdx * 6 + 1] = pos[i * 3 + 1];
               linePositions[lineIdx * 6 + 2] = pos[i * 3 + 2];
@@ -237,19 +275,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         particlesGeometry.attributes.position.needsUpdate = true;
         lineGeometry.attributes.position.needsUpdate = true;
 
-        particleSystem.rotation.y += 0.0008;
-        lineSegments.rotation.y += 0.0008;
+        particleSystem.rotation.y += isMobile ? 0.0005 : 0.0008;
+        lineSegments.rotation.y += isMobile ? 0.0005 : 0.0008;
 
         renderer.render(scene, camera);
       }
 
       animateThree();
 
+      let resizeTimeout;
       window.addEventListener('resize', () => {
-        if (!threeHeroContainer) return;
-        camera.aspect = threeHeroContainer.offsetWidth / threeHeroContainer.offsetHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(threeHeroContainer.offsetWidth, threeHeroContainer.offsetHeight);
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+          if (threeHeroContainer) updateRendererDimensions();
+        }, 100);
       });
     } catch (err) {
       console.warn('WebGL initialization skipped:', err);
@@ -264,18 +303,18 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Staggered reveal for Curated Exhibits
     const exhibitCards = document.querySelectorAll('.exhibit-canvas-item');
-    exhibitCards.forEach((card, i) => {
+    exhibitCards.forEach((card) => {
       gsap.fromTo(
         card,
-        { opacity: 0, y: 40 },
+        { opacity: 0, y: 35 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.85,
+          duration: 0.8,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: card,
-            start: 'top 85%',
+            start: 'top 88%',
             toggleActions: 'play none none none'
           }
         }
@@ -287,16 +326,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (evidenceCards.length > 0) {
       gsap.fromTo(
         evidenceCards,
-        { opacity: 0, y: 30 },
+        { opacity: 0, y: 25 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.65,
-          stagger: 0.12,
+          duration: 0.6,
+          stagger: 0.1,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: '.evidence-grid',
-            start: 'top 80%',
+            start: 'top 85%',
             toggleActions: 'play none none none'
           }
         }
@@ -413,24 +452,55 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   // ==========================================================================
-  // 7. MOBILE MENU TOGGLE
+  // 7. MOBILE MENU TOGGLE & ACCESSIBILITY
   // ==========================================================================
   const mobileMenuBtn = document.getElementById('mobile-menu-trigger');
   const navLinksList = document.getElementById('nav-links-list');
 
+  function setMobileMenuState(open) {
+    if (!navLinksList || !mobileMenuBtn) return;
+    if (open) {
+      navLinksList.classList.add('is-open');
+      document.body.classList.add('menu-locked');
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      mobileMenuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+    } else {
+      navLinksList.classList.remove('is-open');
+      document.body.classList.remove('menu-locked');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }
+  }
+
   if (mobileMenuBtn && navLinksList) {
-    mobileMenuBtn.addEventListener('click', () => {
-      const isOpen = navLinksList.classList.toggle('is-open');
-      mobileMenuBtn.setAttribute('aria-expanded', isOpen);
-      mobileMenuBtn.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    mobileMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = navLinksList.classList.contains('is-open');
+      setMobileMenuState(!isOpen);
     });
 
     navLinksList.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
-        navLinksList.classList.remove('is-open');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        setMobileMenuState(false);
       });
+    });
+
+    // Dismiss on click outside
+    document.addEventListener('click', (e) => {
+      if (
+        navLinksList.classList.contains('is-open') &&
+        !navLinksList.contains(e.target) &&
+        !mobileMenuBtn.contains(e.target)
+      ) {
+        setMobileMenuState(false);
+      }
+    });
+
+    // Dismiss on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinksList.classList.contains('is-open')) {
+        setMobileMenuState(false);
+      }
     });
   }
 
@@ -510,7 +580,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (filtered.length === 0) {
       archiveGrid.innerHTML = `
-        <div style="grid-column: 1 / -1; text-align: center; padding: 48px; background: var(--bg-surface); border-radius: var(--radius-lg); border: 1px dashed var(--border-strong);">
+        <div style="grid-column: 1 / -1; text-align: center; padding: clamp(24px, 5vw, 48px); background: var(--bg-surface); border-radius: var(--radius-lg); border: 1px dashed var(--border-strong);">
           <i class="fa-solid fa-folder-open" style="font-size: 2rem; color: var(--text-muted); margin-bottom: 12px;"></i>
           <h4 style="margin-bottom: 6px;">No projects match this search</h4>
           <p style="font-size: 0.9rem;">Try selecting "All Projects" or clearing your search term.</p>
@@ -528,7 +598,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         return `
         <article class="archive-card">
           <div>
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 8px;">
               <span class="mono-meta" style="color: var(--accent-terracotta); font-weight: 700;">${escapeHTML(p.categoryLabel || 'System')}</span>
               <div style="display: flex; gap: 8px;">
                 ${starsHTML}
@@ -541,11 +611,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px;">${tagsHTML}</div>
           </div>
 
-          <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-hairline); padding-top: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--border-hairline); padding-top: 16px;">
             ${
               p.liveDemo
                 ? `
-              <a href="${escapeHTML(p.liveDemo)}" target="_blank" rel="noopener noreferrer" class="btn-magnet btn-live-project" style="padding: 7px 16px; font-size: 0.82rem;">
+              <a href="${escapeHTML(p.liveDemo)}" target="_blank" rel="noopener noreferrer" class="btn-magnet btn-live-project" style="padding: 8px 16px; font-size: 0.82rem; min-height: 40px;">
                 <span class="live-beacon"></span>
                 <span>Live Demo</span>
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -557,7 +627,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             ${
               p.githubUrl
                 ? `
-              <a href="${escapeHTML(p.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-magnet btn-ghost-warm" style="padding: 7px 16px; font-size: 0.82rem;">
+              <a href="${escapeHTML(p.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-magnet btn-ghost-warm" style="padding: 8px 16px; font-size: 0.82rem; min-height: 40px;">
                 <i class="fa-brands fa-github"></i> Repository
               </a>
             `
@@ -633,9 +703,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const el = document.getElementById(id);
     if (el) {
       if (lenisInstance) {
-        lenisInstance.scrollTo(el, { offset: -30 });
+        lenisInstance.scrollTo(el, { offset: -70 });
       } else {
-        el.scrollIntoView({ behavior: 'smooth' });
+        const topPos = el.getBoundingClientRect().top + window.scrollY - 70;
+        window.scrollTo({ top: topPos, behavior: 'smooth' });
       }
     }
   }
@@ -653,7 +724,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   function closeCommandPalette() {
     if (!cmdBackdrop) return;
     cmdBackdrop.classList.remove('is-open');
-    document.body.style.overflow = '';
+    if (!navLinksList || !navLinksList.classList.contains('is-open')) {
+      document.body.style.overflow = '';
+    }
   }
 
   function renderCommandOptions(query) {
@@ -700,6 +773,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     cmdInputField.addEventListener('keydown', (e) => {
       const items = cmdListItems.querySelectorAll('.cmd-option');
+      if (items.length === 0) return;
+
       if (e.key === 'ArrowDown') {
         e.preventDefault();
         selectedIndex = (selectedIndex + 1) % items.length;
