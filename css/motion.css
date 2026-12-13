@@ -1,0 +1,38 @@
+/* Chapter position, independent of the tactical controls */
+#progress13{position:fixed;z-index:12;right:9px;top:50%;transform:translateY(-50%);display:grid;justify-items:center;gap:5px;pointer-events:none;color:#f2ede5b8;font:10px monospace;text-shadow:0 1px 3px black}
+#progress13 i{width:2px;height:13px;background:#f2ede532}
+#progress13 .past13{background:#f2ede589}
+#progress13 .now13{background:#d51f35;height:23px}
+@media(max-width:850px){
+ #progress13{display:flex;top:calc(env(safe-area-inset-top) + 5px);right:50%;transform:translateX(50%)}
+ #progress13 span{display:none}
+ #progress13 i{height:2px;width:12px}
+ #progress13 .now13{height:2px;width:23px}
+}
+.motes13,.ray13,.plate13{position:absolute;pointer-events:none;opacity:0;inset:0}
+.motes13{inset:25% 44% 33% 25%;background:
+ radial-gradient(circle at 33% 42%,#ffeacc 1px,transparent 2px),
+ radial-gradient(circle at 39% 58%,#fa7575 1px,transparent 2px),
+ radial-gradient(circle at 57% 66%,#ffd0a8 1px,transparent 2px),
+ radial-gradient(circle at 69% 31%,#f2ede5 1px,transparent 2px),
+ radial-gradient(circle at 60% 49%,#ffa481 1px,transparent 2px);
+ }
+#exhibits .panel07.front07{border-color:#db3c52ba}
+.ray13{inset:8% 24%;background:radial-gradient(ellipse 11% 48%,#d51f3533,transparent);}
+#about{position:relative;isolation:isolate;background:#08080a;overflow:clip}
+.plate13{opacity:1;inset:-4%;z-index:-1;background:linear-gradient(#0b0a0d,transparent 40%,#08080a),linear-gradient(90deg,#08080a85,#08080af5 62%),url(../assets/hall06.webp) center 47%/cover}
+.track08.seen09:before{background:linear-gradient(#d51f3540,#d51f35 94%,#ffa795)}
+@keyframes near13{from{translate:0 5%}to{translate:0 -5%}}
+@keyframes sweep13{0%,100%{opacity:0}50%{opacity:.7}from{transform:translateX(-30%)}to{transform:translateX(30%)}}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  
+  .g4 .frame10{animation:near13 linear both;animation-timeline:view()}
+  .signal11{overflow:clip}
+  .signal11:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(106deg,transparent 39%,#ff61552e 50%,transparent 61%);animation:sweep13 linear both;animation-timeline:view();animation-range:entry 0% cover 88%}
+ }
+}
+
+#hero.moving09 :is(.room06,.motes13),.inMotion11 :is(.ray13,.plate13){will-change:transform,opacity}
+#progress13{contain:layout style}
+@media(max-width:760px){.plate13{background-position:37% center}}

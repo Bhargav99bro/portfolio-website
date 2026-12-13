@@ -1,0 +1,99 @@
+/* Implementation 07. A single luminance pass confined to the master alpha. */
+#canvas-main,#hero{background:#000}
+#heroFullBodyCharacter .scan07{position:absolute;inset:0;z-index:5;pointer-events:none}
+.scan07[hidden]{display:none}
+.field07,.lines07,.charge07,.beam07,.lightTrail07{position:absolute;inset:0}
+.field07{mask:url(../assets/images/bhargav-os-character-v1-lossless.webp) center/contain no-repeat;background:linear-gradient(108deg,#ff233a80,transparent 54%,#ff2d4d9c)}
+.lines07{top:-32px;background:repeating-linear-gradient(0deg,#ffdfd988 0 1px,transparent 1px 4px)}
+.charge07{background:linear-gradient(to top,#fff6eb 0%,#ff364cbd 2%,transparent 22%);top:-100%;bottom:100%}
+.beam07:before,.beam07:after{content:'';position:absolute;inset:-1px 10% auto;height:2px;background:linear-gradient(90deg,transparent,#ef1a39 24%,#fff9f1 46% 54%,#ef1a39 76%,transparent)}
+.beam07:after{top:-20px;height:40px;background:radial-gradient(ellipse,#ff584b99,transparent 70%)}
+.scan07 i{position:absolute;aspect-ratio:1;border-radius:50%;background:#ffead8;box-shadow:0 0 6px 1px #ff1535;opacity:0}
+.lightTrail07{pointer-events:none;background:radial-gradient(ellipse 22% 47% at 50% 49%,#da173faa,transparent);opacity:0}
+#tacticalHeader .tactical-island-nav{opacity:var(--dim07,1)!important}
+#hero[inert] #heroFullBodyCharacter:before{visibility:hidden}
+
+#exhibits .panel07 .btn-cinematic-primary{background:#c81933!important}
+#exhibits .panel07 .btn-cinematic-primary:hover{background:#e62640!important}
+.gallery07:focus-visible{outline:0}
+.gallery07:focus-visible .controls07 .active{outline:2px solid #f2ede5;outline-offset:2px}
+#exhibits .panel07 .cinematic-project-actions a:focus-visible{outline:2px solid #f2ede5}
+
+#hero[inert]~*{scroll-behavior:auto}
+#exhibits{
+ --panel:min(51vw,670px);
+ position:relative;overflow:clip;background:radial-gradient(ellipse 44% 55% at 51% 56%,#360e17,transparent),linear-gradient(#000,#0d0b0e 43%,#08080a);
+ min-height:100svh;display:grid;align-items:center;isolation:isolate;padding:clamp(46px,7vh,84px) 0;
+}
+#exhibits:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#070609e0,#08080ae6),url('../assets/hall06.webp') center/cover;mask-image:linear-gradient(transparent,#000 34%,#000 70%,transparent);z-index:-2}
+#exhibits:after{content:"";width:calc(var(--panel)*1.77);height:19%;position:absolute;left:50%;bottom:13%;transform:translateX(-50%);border-radius:50%;border:1px solid #d51f354a;box-shadow:0 12px 45px #d51f3512;z-index:-1}
+.show07{width:100%;min-width:0}
+.heading07{width:min(77%,1080px);margin:0 auto clamp(24px,4vh,42px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.kicker07,.meta07,.controls07,.panel07 .cap-pill{font-family:'IBM Plex Mono',monospace}
+.kicker07{color:#ff5d6e;letter-spacing:.17em;font-size:11px;margin-bottom:9px}
+#showTitle07{color:#f2ede5;font:800 clamp(24px,3vw,48px)/1.06 Manrope,sans-serif;letter-spacing:-.04em;margin:0;text-transform:uppercase}
+#exhibits .btn-archive-cta{flex:none;margin:0;min-height:42px;font-size:10px;letter-spacing:.08em}
+.gallery07{position:relative;outline-offset:-5px;min-width:0}
+.depth07{perspective:calc(var(--panel)*2.05);touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+.depth07:active{cursor:grabbing}
+.ring07{--radius:calc(var(--panel)*1.065);display:grid;grid-template-columns:100%;width:var(--panel);margin:auto;transform-style:preserve-3d;transform:translateZ(calc(-1 * var(--radius))) rotateY(var(--turn,0deg))}
+.orbit07{grid-area:1/1;transform-style:preserve-3d;transform:rotateY(var(--angle)) translateZ(var(--radius));min-width:0;pointer-events:none}
+.panel07{
+ position:relative;display:flex;flex-direction:column;justify-content:flex-start;height:100%;padding:clamp(19px,2vw,30px);
+ border:1px solid #f2ede546;border-radius:20px;backface-visibility:hidden;
+ background:linear-gradient(128deg,#ffffff0f,transparent 34%,#ffffff03 68%,#ba354916),#100e12eb;
+ box-shadow:inset 0 1px 0 #ffffff18,0 20px 48px #0007;color:#f2ede5;
+}
+.panel07.front07{border-color:#dd3a4fa1;pointer-events:auto}
+.meta07{display:flex;align-items:center;gap:14px;text-transform:uppercase;font-size:10px;letter-spacing:.13em;color:#e1d7d3;margin-bottom:16px}
+.meta07:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#ffffff24,#ffffff05)}
+.meta07 b{color:#ff6c79;font-weight:500}
+.panel07 .cinematic-project-title{font:800 clamp(21px,2vw,30px)/1.08 Manrope,sans-serif;letter-spacing:-.025em;margin:0 0 6px}
+.panel07 .cinematic-project-subtitle{color:#ff7885;font:500 12px/1.45 Manrope,sans-serif;margin:0 0 11px}
+.panel07 .cinematic-project-desc{font:400 14px/1.5 Manrope,sans-serif;color:#e0dcd9;margin:0 0 14px;max-width:none}
+.panel07 .source-map,.panel07 .morph-visual-card{margin:0 0 12px;border:1px solid #ffffff1a;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#09090be6;height:clamp(134px,17vh,182px);overflow:hidden;border-radius:10px}
+.panel07 .source-map img,.panel07 .terminal-crop-img{width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center}
+.panel07 .source-map figcaption,.panel07 .morph-vis-header,.panel07 .terminal-img-caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.panel07 .terminal-crop-box{height:100%;width:100%;border:0;padding:0}
+.panel07 .cinematic-project-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 0 12px;gap:5px;border:none;border-bottom:1px solid #ffffff1c;background:none;margin:0 0 12px;border-radius:0}
+.panel07 .metric-label{font-size:9px;letter-spacing:.09em;color:#b7aeb1}
+.panel07 .metric-val{font-size:11px;color:#f2ede5;white-space:normal}
+.panel07 .cinematic-project-tags{gap:4px 10px;margin:0 0 18px}
+.panel07 .cap-pill{display:inline-block;font-size:11px;padding:0;color:#c1babb;background:none;border:0}
+.panel07 .cinematic-project-actions{margin-top:auto;gap:10px}
+.panel07 .cinematic-project-actions a{font-size:11px;min-height:40px;padding:10px 16px}
+.controls07,.controls07 .morph-pills-indicator{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;padding:0;background:none;border:0}
+.controls07{gap:16px;margin-top:22px}
+#exhibits .controls07 button{display:grid;place-items:center;cursor:pointer;border:1px solid #ffffff29;background:#121116;color:#ddd6d1;border-radius:50%;width:44px;height:44px;min-width:0;font:20px/1 Arial,sans-serif;padding:0}
+#exhibits .controls07 .morph-pill{font:12px/1 'IBM Plex Mono',monospace;border:0;background:none;width:39px;height:39px}
+#exhibits .controls07 .active{background:#c81731;color:#fff}
+#exhibits .controls07 button:hover{background:#722033;color:white}
+.announce07{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:1151px){.show07{padding-left:6vw}#exhibits:after{left:53%}}
+@media(max-width:1150px){#exhibits{--panel:55vw;padding:54px 0 110px}.heading07{width:88%}}
+@media(max-width:820px){
+ #exhibits{--panel:min(80vw,496px);padding:20px 0 104px}
+ .heading07{width:var(--panel);margin-bottom:14px;display:block}
+ .show07{position:relative;padding-bottom:64px}
+ #exhibits .btn-archive-cta{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max-content}
+ #showTitle07{font-size:clamp(17px,4.7vw,26px)}
+ .kicker07{margin-bottom:7px;font-size:10px}
+ .panel07{padding:14px;border-radius:15px}
+ .panel07 .cinematic-project-title{font-size:21px}
+ .panel07 .cinematic-project-desc{font-size:13px;line-height:1.45}
+ .panel07 .cinematic-project-subtitle{font-size:11px}
+ .panel07 .source-map,.panel07 .morph-visual-card{height:clamp(99px,28vw,145px)}
+ .panel07 .cinematic-project-metrics{grid-template-columns:1fr 1fr;gap:4px;padding:0 0 8px;margin-bottom:8px}
+ .panel07 .cinematic-project-tags{margin-bottom:12px}
+ .panel07 .cap-pill{font-size:10px}
+ .panel07 .cinematic-project-actions a{font-size:10px;letter-spacing:0;padding:8px 10px;min-height:40px}
+ .controls07{gap:8px;margin-top:12px}
+ .meta07{margin-bottom:9px;font-size:9px}
+ .ring07{--radius:calc(var(--panel)*.94)}
+ #exhibits:after{bottom:21%}
+}
+@media(prefers-reduced-motion:reduce){
+ .scan07,.lightTrail07{display:none}
+ .ring07,.panel07{transition:none}
+}
+

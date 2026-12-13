@@ -1,0 +1,131 @@
+/**
+ * BHARGAV.OS — Design Tokens
+ * Source of Truth: BHARGAV.OS — Creative Direction (Figma Node 0-1)
+ * Permanent Theme: Obsidian
+ *
+ * Relative Luminance (WCAG 2.1):
+ * - Pure White #FFFFFF:                     1.000000
+ * - Ivory #F2EDE5:                          0.851028
+ * - Accessible Crimson #FF5A6E:             0.296981
+ * - Steel #8A8790:                          0.247448
+ * - Canonical Crimson #D51F35:              0.153831
+ * - Obsidian #08080A:                       0.002472
+ *
+ * WCAG 2.1 Contrast Ratios (Verified on Obsidian #08080A):
+ * - Ivory #F2EDE5 on Obsidian:              17.17:1 (WCAG AAA)
+ * - Steel #8A8790 on Obsidian:               5.67:1 (WCAG AA)
+ * - Canonical Crimson #D51F35 on Obsidian:   3.88:1 (WCAG AA Large Text & Graphics only)
+ * - Accessible Crimson #FF5A6E on Obsidian:  6.61:1 (WCAG AA Normal Text)
+ *
+ * On-Crimson Button Surface (#D51F35):
+ * - Pure White #FFFFFF on Crimson:           5.15:1 (WCAG AA Normal Text)
+ * - Ivory #F2EDE5 on Crimson:                4.42:1 (Below 4.5:1; avoid for normal text)
+ */
+
+:root {
+  /* ==========================================================================
+     1. COLOR PALETTE
+     ========================================================================== */
+
+  /* Canvas & Foundations */
+  --color-obsidian: #08080A;              /* Primary canvas background (Luminance: 0.002472) */
+  --color-graphite: #1A1A1F;              /* Elevated surface, card background, panel fill */
+  --color-graphite-hover: #24242B;        /* Interactive card hover fill */
+  --color-graphite-border: rgba(255, 255, 255, 0.08); /* Structural card borders */
+  --color-graphite-border-subtle: rgba(255, 255, 255, 0.04);
+  --color-graphite-border-active: rgba(213, 31, 53, 0.4);
+
+  /* Typography Colors */
+  --color-white: #FFFFFF;                 /* Pure white, for normal text on crimson surfaces (Luminance: 1.000000, 5.15:1 AA) */
+  --color-ivory: #F2EDE5;                 /* Primary display & high-contrast text on obsidian (Luminance: 0.851028, 17.17:1 AAA) */
+  --color-ivory-muted: rgba(242, 237, 229, 0.88); /* Secondary body text on obsidian */
+  --color-steel: #8A8790;                 /* Secondary metadata, subtitles, tags on obsidian (Luminance: 0.247448, 5.67:1 AA) */
+  --color-muted: #525057;                 /* Inactive indicators, disabled states */
+
+  /* Crimson Accent Tokens */
+  --color-crimson: #D51F35;               /* Canonical brand crimson (Luminance: 0.153831, 3.88:1 AA large text & graphics only) */
+  --color-crimson-accessible: #FF5A6E;    /* Accessible crimson tint for small labels on obsidian (Luminance: 0.296981, 6.61:1 AA) */
+  --color-crimson-hover: #B81529;         /* Darkened crimson for button active/pressed states */
+  --color-crimson-glow: rgba(213, 31, 53, 0.25); /* Radial atmospheric lighting */
+  --color-crimson-surface: rgba(213, 31, 53, 0.12); /* Subtle card highlight fill */
+
+  /* Warm Environmental Atmosphere */
+  --color-amber-glow: rgba(233, 160, 91, 0.12); /* Sunlight hair rim highlight */
+
+  /* ==========================================================================
+     2. TYPOGRAPHY SYSTEM
+     ========================================================================== */
+
+  /* Display Font: Anton (Regular 400) */
+  --font-display: 'Anton', Impact, 'Arial Black', sans-serif;
+  --font-display-tracking: 0.01em;
+  --font-display-leading: 0.85;
+
+  /* Body & Editorial Font: Manrope (400, 500, 600) */
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body-leading: 1.45;
+
+  /* Technical / Monospace Font: IBM Plex Mono (400, 500, 600) */
+  --font-mono: 'IBM Plex Mono', 'SF Mono', Consolas, monospace;
+  --font-mono-tracking: 0.08em;
+
+  /* Typography Scale */
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  --text-3xl: 2rem;       /* 32px */
+  --text-4xl: 2.5rem;     /* 40px */
+  --text-5xl: 3.5rem;     /* 56px */
+  --text-display: clamp(4rem, 8vw, 9.375rem); /* 64px to 150px */
+
+  /* ==========================================================================
+     3. SPACING & LAYOUT FOUNDATIONS
+     ========================================================================== */
+
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+
+  --container-max: 1440px;
+  --stage-width: 1920px;
+  --stage-height: 1080px;
+
+  /* ==========================================================================
+     4. RADII & ELEVATIONS
+     ========================================================================== */
+
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-elevation: 0 12px 40px rgba(0, 0, 0, 0.6);
+  --shadow-crimson: 0 0 32px rgba(213, 31, 53, 0.25);
+
+  /* ==========================================================================
+     5. TRANSITIONS & TIMING
+     ========================================================================== */
+
+  --ease-out-quint: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-cinematic: 800ms;
+}

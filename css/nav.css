@@ -1,0 +1,579 @@
+/**
+ * BHARGAV.OS — Tactical Island Navigation System (Refinement V3)
+ * Design: Left-Rail Desktop HUD + Ergonomic Bottom Mobile Dock
+ * Architecture: Pure Vanilla CSS (Zero External Frameworks)
+ * Canonical Tokens:
+ *   - Obsidian: rgba(8, 8, 10, 0.82)
+ *   - Ivory/Cream: #F2EDE5
+ *   - Crimson: #D51F35
+ *   - Crimson Accessible: #FF5A6E
+ *   - Steel/Slate: #8A8790
+ *   - Emerald/Status: #10B981
+ */
+
+/* ==========================================================================
+   1. TACTICAL ISLAND VERTICAL RAIL (DESKTOP DEFAULT > 1024px)
+   Positioned along the LEFT edge of the viewport with zero head interference
+   ========================================================================== */
+.tactical-island-header {
+  position: fixed;
+  top: 50%;
+  left: 24px;
+  transform: translateY(-50%);
+  width: auto;
+  height: auto;
+  pointer-events: none; /* Clicks outside the capsule pass to canvas */
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1025px) {
+  .tactical-island-header {
+    transform: none; /* Desktop integer alignment via alignNavHeader() */
+  }
+}
+
+.tactical-island-nav {
+  pointer-events: auto; /* Re-enable pointer events for the floating capsule */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: auto;
+  min-width: 114px;
+  max-width: 136px;
+  padding: 12px 8px;
+  border-radius: 18px;
+  background: rgba(12, 12, 15, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(242, 237, 229, 0.12);
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 24px 48px -12px rgba(0, 0, 0, 0.85),
+    0 1px 3px rgba(0, 0, 0, 0.5);
+  transform-style: flat;
+  isolation: isolate;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+  transition: 
+    background-color 0.3s ease, 
+    border-color 0.3s ease, 
+    box-shadow 0.3s ease,
+    transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Hover & Focus-Within Elevation State */
+.tactical-island-nav:hover,
+.tactical-island-nav:focus-within {
+  border-color: rgba(242, 237, 229, 0.18);
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    0 28px 56px -12px rgba(0, 0, 0, 0.90),
+    0 0 24px -6px rgba(213, 31, 53, 0.16);
+  opacity: 1 !important;
+}
+
+/* ==========================================================================
+   MODULE 1: BRAND IDENTITY & SYSTEM STATUS TELEMETRY
+   ========================================================================== */
+.island-brand-module {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 4px 4px 4px;
+  flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.island-brand-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--color-ivory, #F2EDE5);
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  padding: 3px 6px;
+  border-radius: 6px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+  transition: color 0.2s ease, opacity 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.island-brand-link:hover {
+  color: #FFFFFF;
+}
+
+.island-brand-title {
+  white-space: nowrap;
+}
+
+.island-status-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-crimson, #D51F35);
+  box-shadow: 0 0 8px rgba(213, 31, 53, 0.8);
+  animation: tactical-pulse 2.2s 1 ease-in-out;
+  flex-shrink: 0;
+}
+
+@keyframes tactical-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 8px rgba(213, 31, 53, 0.8);
+  }
+  50% {
+    transform: scale(0.85);
+    opacity: 0.45;
+    box-shadow: 0 0 3px rgba(213, 31, 53, 0.3);
+  }
+}
+
+.island-status-pill {
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #10B981;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Module Dividers */
+.island-module-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 2px 0;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   MODULE 2: PRIMARY NAVIGATION LINKS & SHARED KINETIC INDICATOR
+   ========================================================================== */
+.island-links-module {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* The Single Shared Kinetic Sliding Pill Indicator */
+.island-sliding-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 0px;
+  width: 0px;
+  border-radius: 10px;
+  background: rgba(242, 237, 229, 0.08);
+  border: 1px solid rgba(242, 237, 229, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+  opacity: 0;
+  
+  transform: translate3d(0, 0, 0);
+  transition: 
+    transform 280ms cubic-bezier(0.23, 1, 0.32, 1),
+    width 280ms cubic-bezier(0.23, 1, 0.32, 1),
+    height 280ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 180ms ease;
+}
+
+.island-sliding-indicator.active-visible {
+  opacity: 1;
+}
+
+.island-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 2; /* Sits directly above the sliding indicator */
+  width: 100%;
+}
+
+.island-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-family: var(--font-body, 'Manrope', -apple-system, sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-steel, #8A8790);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+  transition: color 0.18s ease, transform 0.15s ease-out;
+  transform: translate3d(0, 0, 0);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.island-nav-link .nav-icon {
+  font-size: 12px;
+  width: 14px;
+  text-align: center;
+  opacity: 0.75;
+  transition: opacity 0.18s ease;
+  flex-shrink: 0;
+}
+
+/* Hover & Active States */
+.island-nav-link:hover {
+  color: #FFFFFF;
+}
+
+.island-nav-link:hover .nav-icon {
+  opacity: 1;
+}
+
+.island-nav-link.active {
+  color: var(--color-ivory, #F2EDE5);
+  font-weight: 600;
+}
+
+.island-nav-link.active .nav-icon {
+  opacity: 1;
+  color: var(--color-crimson, #D51F35);
+}
+
+.island-nav-link:active {
+  transform: scale(0.96) !important;
+}
+
+/* Keyboard Focus Visibility (WCAG 2.1 AA) */
+.island-nav-link:focus-visible,
+.island-brand-link:focus-visible,
+.island-action-btn:focus-visible,
+.island-cmd-btn:focus-visible {
+  outline: 2px solid var(--color-crimson, #D51F35);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   MODULE 3: TACTICAL ACTIONS (COMMAND PALETTE & RESUME PDF)
+   ========================================================================== */
+.island-action-module {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Compact Command Palette Trigger (Preserves #cmd-trigger-btn) */
+.island-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  width: 100%;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: var(--color-steel, #8A8790);
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: 
+    background-color 0.2s ease, 
+    border-color 0.2s ease, 
+    color 0.2s ease,
+    transform 0.15s ease-out;
+}
+
+.island-cmd-btn .cmd-icon {
+  font-size: 10px;
+}
+
+.island-cmd-btn .cmd-kbd {
+  font-size: 9px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--color-ivory, #F2EDE5);
+}
+
+.island-cmd-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+.island-cmd-btn:active {
+  transform: scale(0.96);
+}
+
+/* Resume PDF Action Button */
+.island-action-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  width: 100%;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: rgba(213, 31, 53, 0.14);
+  border: 1px solid rgba(213, 31, 53, 0.35);
+  color: var(--color-ivory, #F2EDE5);
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  overflow: hidden;
+  cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+  transition: 
+    background-color 0.2s ease, 
+    border-color 0.2s ease, 
+    box-shadow 0.2s ease,
+    transform 0.15s ease-out;
+}
+
+.island-action-btn .action-icon {
+  font-size: 10.5px;
+  color: var(--color-crimson-accessible, #FF5A6E);
+  transition: transform 0.2s ease;
+}
+
+.island-action-btn .action-tag {
+  font-size: 8.5px;
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(242, 237, 229, 0.9);
+  letter-spacing: 0.02em;
+}
+
+.island-action-btn:hover {
+  background: rgba(213, 31, 53, 0.25);
+  border-color: rgba(213, 31, 53, 0.6);
+  box-shadow: 0 0 16px rgba(213, 31, 53, 0.3);
+  color: #FFFFFF;
+}
+
+.island-action-btn:hover .action-icon {
+  transform: translateY(1px);
+}
+
+.island-action-btn:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
+   2. MOBILE & TABLET RESPONSIVE ADAPTATION (<= 1024px)
+   Transposes to Floating Bottom Dock with Ergonomic Thumb Reach
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .tactical-island-header {
+    top: auto;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    height: auto;
+    padding: 0;
+    align-items: center;
+  }
+
+  /* Reserved bottom clearance for page content so contact/footer never occludes */
+  #canvas-main {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .canvas-footer {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .tactical-island-nav {
+    flex-direction: row;
+    align-items: center;
+    height: 58px;
+    padding: 6px 10px;
+    border-radius: 9999px;
+    min-width: unset;
+    max-width: min(540px, calc(100vw - 24px));
+    width: auto;
+    justify-content: space-around;
+    gap: 6px;
+    box-shadow: 
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+      0 12px 36px rgba(0, 0, 0, 0.9),
+      0 0 20px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Hide Desktop Brand & Divider on Mobile Dock */
+  .island-brand-module,
+  .island-module-divider {
+    display: none !important;
+  }
+
+  .island-links-module {
+    flex-direction: row;
+    align-items: center;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .island-nav-list {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    justify-content: space-around;
+    gap: 4px;
+  }
+
+  .island-nav-link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 12px;
+    min-width: 48px;
+    min-height: 46px; /* Accessible Touch Target (Apple HIG / WCAG) */
+    font-size: 10.5px;
+    letter-spacing: 0.01em;
+    border-radius: 9999px;
+    width: auto;
+  }
+
+  .island-nav-link .nav-icon {
+    font-size: 14px;
+    width: auto;
+  }
+
+  .island-sliding-indicator {
+    border-radius: 9999px;
+  }
+
+  /* Compact Action Buttons in Mobile Dock */
+  .island-action-module {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    width: auto;
+    margin-left: 2px;
+  }
+
+  .island-cmd-btn {
+    height: 44px;
+    width: 40px;
+    padding: 0;
+    border-radius: 9999px;
+  }
+
+  .island-cmd-btn .cmd-kbd {
+    display: none;
+  }
+
+  .island-action-btn {
+    height: 44px;
+    width: auto;
+    padding: 0 12px;
+    gap: 4px;
+    font-size: 11px;
+    border-radius: 9999px;
+  }
+
+  .island-action-btn .action-tag {
+    display: none;
+  }
+}
+
+/* Extra Compact Phones (<= 400px) */
+@media (max-width: 400px) {
+  .tactical-island-nav {
+    height: 54px;
+    padding: 4px 6px;
+    max-width: calc(100vw - 12px);
+    gap: 3px;
+  }
+
+  .island-nav-link {
+    padding: 5px 8px;
+    min-width: 42px;
+    font-size: 9.5px;
+  }
+
+  .island-nav-link .nav-icon {
+    font-size: 13px;
+  }
+
+  .island-action-btn {
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  .island-action-btn .action-text {
+    display: none;
+  }
+
+  .island-action-btn .action-icon {
+    margin: 0;
+  }
+}
+
+/* ==========================================================================
+   3. REDUCED MOTION SUPPORT (Accessibility WCAG AAA)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .tactical-island-nav,
+  .island-sliding-indicator,
+  .island-nav-link,
+  .island-action-btn,
+  .island-cmd-btn {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .island-status-led {
+    animation: none !important;
+  }
+}

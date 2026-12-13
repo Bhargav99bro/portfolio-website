@@ -95,9 +95,16 @@ body.dark-theme {
   --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.45);
   --shadow-hover: 0 20px 50px rgba(0, 0, 0, 0.55);
   --shadow-elevated: 0 28px 70px rgba(0, 0, 0, 0.65);
+
+  /* Reference Design Detail 1: Subtle Architectural 80px CSS Blueprint Grid Pattern */
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 80px 80px;
+  background-position: center top;
 }
 
-/* --- BASE STYLES & RESET --- */
+/* Base Styles & 100% Native Document Scrolling */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -107,15 +114,15 @@ body.dark-theme {
 html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
-html.lenis {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
+#canvas-main {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 80px 80px;
+  background-position: center top;
 }
 
 body {
@@ -164,6 +171,70 @@ body.has-custom-cursor .custom-cursor-dot {
 @media (pointer: coarse), (max-width: 1024px) {
   .custom-cursor-dot {
     display: none !important;
+  }
+}
+
+/* ==========================================================================
+   VIEWPORT REVEAL SYSTEM (LIGHTWEIGHT 1-TIME NATIVE INTERSECTION OBSERVER)
+   ========================================================================== */
+.reveal-on-scroll {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: 550ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  
+}
+
+.reveal-fade-up {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+
+.reveal-fade-left {
+  opacity: 0;
+  transform: translate3d(28px, 0, 0);
+}
+
+.reveal-fade-right {
+  opacity: 0;
+  transform: translate3d(-28px, 0, 0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+/* Micro-stagger utility delays */
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+.reveal-delay-4 { transition-delay: 320ms; }
+
+/* Revealed State: triggered once */
+.reveal-on-scroll.is-revealed {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+/* Transition complete: release GPU layer composition and animations */
+.reveal-on-scroll.reveal-complete {
+  will-change: auto !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+/* Accessibility: instant visibility with no motion for prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .reveal-fade-up,
+  .reveal-fade-left,
+  .reveal-fade-right,
+  .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
   }
 }
 
@@ -309,7 +380,7 @@ img {
   height: 6px;
   background: var(--accent-emerald);
   border-radius: 50%;
-  animation: pulse-ring 2s infinite ease-in-out;
+  animation: pulse-ring 2s 1 ease-in-out;
 }
 
 @keyframes pulse-ring {
@@ -452,7 +523,7 @@ img {
   height: 8px;
   background: #ffffff;
   border-radius: 50%;
-  animation: beacon-pulse 1.8s infinite ease-in-out;
+  animation: beacon-pulse 1.8s 1 ease-in-out;
   flex-shrink: 0;
 }
 @keyframes beacon-pulse {
@@ -1309,7 +1380,6 @@ img {
   width: 500px;
   height: 500px;
   border-radius: 50%;
-  filter: blur(120px);
   pointer-events: none;
   opacity: 0.22;
   z-index: 0;
@@ -1318,13 +1388,13 @@ img {
 .glow-terracotta {
   top: -150px;
   right: -100px;
-  background: #ff6b4a;
+  background: radial-gradient(circle, #ff6b4a 0%, rgba(255, 107, 74, 0.45) 40%, transparent 70%);
 }
 
 .glow-cobalt {
   bottom: -150px;
   left: -100px;
-  background: #3b82f6;
+  background: radial-gradient(circle, #3b82f6 0%, rgba(59, 130, 246, 0.45) 40%, transparent 70%);
 }
 
 .contact-grid-lines {

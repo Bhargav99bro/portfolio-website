@@ -4,142 +4,187 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-  <title>Work Archive & Projects — Bhargav B S</title>
-  <meta name="description" content="Verified software projects, compiler static analyzers, and machine learning systems built by Bhargav B S.">
+  <!-- Primary SEO Metadata -->
+  <title>Work Archive &amp; Projects — Bhargav B S</title>
+  <meta name="title" content="Work Archive &amp; Projects — Bhargav B S">
+  <meta name="description" content="Verified software projects, compiler static analyzers, C++ algorithms, and machine learning systems built by Bhargav B S.">
   <link rel="canonical" href="https://bhargav99bro.github.io/portfolio-website/projects.html">
 
-  <!-- Open Graph -->
+  <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Work Archive & Projects — Bhargav B S">
-  <meta property="og:description" content="Verified software projects, compiler static analyzers, and machine learning systems built by Bhargav B S.">
-  <meta property="og:image" content="https://bhargav99bro.github.io/portfolio-website/assets/images/profile.jpeg">
+  <meta property="og:title" content="Work Archive &amp; Projects — Bhargav B S">
+  <meta property="og:description" content="Verified software projects, compiler static analyzers, C++ algorithms, and machine learning systems built by Bhargav B S.">
+  <meta property="og:image" content="assets/images/hero-portrait.jpeg">
 
   <!-- Typography & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/vendor/fa06/css/all.min.css">
 
+  <!-- Local Fonts & Canonical Design Tokens -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2308080A'/%3E%3Cpath fill='%23F2EDE5' fill-rule='evenodd' d='M9 5H23L26 9L24 15L21 16L23 18L21 25L18 27H5ZM15 10L14 14H18L19 10ZM13 18L12 22H16L17 18Z'/%3E%3Ccircle cx='26' cy='25' r='3' fill='%23D51F35'/%3E%3C/svg%3E">
+
+  <!-- Production Stylesheets -->
+  <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/style.css">
-</head>
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/projects-archive.css">
+  <link rel="stylesheet" href="css/architect.css">
+<link rel="stylesheet" href="css/journey.css"></head>
 
-<body>
-  <a href="#canvas-main" class="skip-link">Skip to main archive</a>
+<body class="archive-page-body">
+  <!-- Accessibility Skip Link -->
+  <a href="#archiveMain" class="skip-link">Skip to projects archive</a>
 
-  <header class="canvas-header">
-    <div class="canvas-container nav-layout">
-      <div class="brand-mark">
-        <a href="index.html" class="brand-text" aria-label="Bhargav B S Home">
-          <span>BHARGAV B S</span>
+  <!-- ==========================================================================
+       TACTICAL ISLAND FLOATING NAVIGATION (BHARGAV.OS)
+       ========================================================================== -->
+  <header class="tactical-island-header" id="tacticalHeader">
+    <nav class="tactical-island-nav" id="tacticalNav" aria-label="Tactical Navigation">
+
+      <!-- Module 1: Brand Identity & Telemetry -->
+      <div class="island-brand-module">
+        <a href="index.html" class="island-brand-link" aria-label="BHARGAV.OS Home">
+          <span class="island-status-led" aria-hidden="true"></span>
+          <span class="island-brand-title">BHARGAV.OS</span>
         </a>
-        <div class="brand-badge">
-          <span class="pulse-indicator"></span>
-          <span>ARCHIVE</span>
+        <div class="island-status-pill" aria-label="System status: Active">
+          <span class="status-code">SYS_OK</span>
         </div>
       </div>
 
-      <nav aria-label="Main Navigation">
-        <ul class="nav-links-list" id="nav-links-list">
-          <li><a href="index.html" class="nav-anchor">Home</a></li>
-          <li><a href="projects.html" class="nav-anchor active">Projects</a></li>
-          <li><a href="index.html#exhibits" class="nav-anchor">Exhibits</a></li>
-          <li><a href="index.html#evidence" class="nav-anchor">Skills</a></li>
-          <li><a href="index.html#story" class="nav-anchor">About</a></li>
-          <li><a href="index.html#contact" class="nav-anchor">Contact</a></li>
+      <!-- Module Divider -->
+      <div class="island-module-divider" aria-hidden="true"></div>
+
+      <!-- Module 2: Navigation Links -->
+      <div class="island-links-module">
+        <ul class="island-nav-list">
           <li>
-            <a href="assets/resume/bhargav_resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-magnet btn-ghost-warm" style="padding: 6px 16px; font-size: 0.85rem;">
-              <i class="fa-solid fa-file-pdf"></i> Resume
+            <a href="index.html" class="island-nav-link">
+              <span class="item-text"><i class="fa-solid fa-arrow-left" style="font-size: 10px; margin-right: 4px;"></i> Portfolio</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#exhibits" class="island-nav-link">
+              <span class="item-text">Exhibits</span>
+            </a>
+          </li>
+          <li>
+            <a href="projects.html" class="island-nav-link active" aria-current="page">
+              <span class="item-text">Archive</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#contact" class="island-nav-link">
+              <span class="item-text">Contact</span>
+            </a>
+          </li>
+          <li>
+            <a href="assets/resume/bhargav_resume.pdf" target="_blank" rel="noopener noreferrer" class="island-nav-link">
+              <span class="item-text"><i class="fa-solid fa-file-pdf" style="font-size: 10px; margin-right: 4px;"></i> Resume</span>
             </a>
           </li>
         </ul>
-      </nav>
-
-      <div class="nav-actions-group">
-        <button class="cmd-btn" id="cmd-trigger-btn" aria-label="Open Command Palette (Ctrl+K)">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <span>Explore</span>
-          <span class="kbd-tag">⌘K</span>
-        </button>
-
-        <button class="theme-switcher-btn" id="theme-switcher-btn" aria-label="Toggle light or dark theme">
-          <i class="fa-solid fa-moon"></i>
-        </button>
-
-        <button class="mobile-menu-trigger" id="mobile-menu-trigger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links-list">
-          <i class="fa-solid fa-bars"></i>
-        </button>
       </div>
-    </div>
+
+    </nav>
   </header>
 
-  <main id="canvas-main" style="padding-top: 60px; padding-bottom: 100px;">
-    <div class="canvas-container">
+  <!-- ==========================================================================
+       MAIN ARCHIVE CONTENT
+       ========================================================================== -->
+  <main id="archiveMain" class="archive-main-container">
 
-      <div class="exhibits-header">
-        <div class="exhibit-counter-pill">Work & Systems Index</div>
-        <h1 class="exhibit-main-title">Projects & Repository Archive</h1>
-        <p class="exhibit-intro">
-          Verified completed software systems and public GitHub repositories by Bhargav B S.
-        </p>
+    <!-- Archive Introduction Header -->
+    <header class="archive-intro-header">
+      <div class="archive-kicker">
+        <span class="archive-kicker-bar" aria-hidden="true"></span>
+        <span>// 02 &mdash; ARCHIVE / VERIFIED REPOSITORY INDEX</span>
       </div>
+      <a class="back10" href="index.html#lab10">← Engineering Lab</a><h1 class="archive-main-title">ENGINEERING SYSTEMS &amp; <span>ARCHIVED WORK</span></h1>
+      <p class="archive-subtitle">
+        Explore source code, sorting algorithms, dependency graphs and payment recovery workflows.
+      </p>
 
-      <div class="archive-filter-bar">
-        <div class="archive-pills" id="archive-pills">
-          <button class="archive-pill active" data-filter="all">All Projects</button>
-          <button class="archive-pill" data-filter="aiml">AI & ML</button>
-          <button class="archive-pill" data-filter="systems">Systems & C++</button>
+      <!-- Telemetry Status Strip -->
+      <div class="archive-telemetry-strip" aria-label="Archive Telemetry">
+        <div class="telemetry-item">
+          Displaying: <strong aria-live="polite" id="archiveProjectCount">4</strong> Projects
         </div>
-
-        <div class="archive-search-box">
-          <i class="fa-solid fa-magnifying-glass" style="color: var(--text-muted);"></i>
-          <input type="text" id="archive-search-input" placeholder="Search repositories..." aria-label="Search repositories">
+        <div class="telemetry-divider" aria-hidden="true"></div>
+        <div class="telemetry-item">
+          <span class="telemetry-badge badge-verified">
+            <i class="fa-solid fa-circle-check"></i> Source available
+          </span>
+        </div>
+        <div class="telemetry-divider" aria-hidden="true"></div>
+        <div class="telemetry-item">
+          <span class="telemetry-badge badge-active">
+            <i class="fa-brands fa-github"></i> GitHub
+          </span>
         </div>
       </div>
+    </header>
 
-      <div id="github-archive-sync-badge" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 24px;">
-        <!-- Injected dynamically -->
+    <!-- Interactive Filtering & Search Controls -->
+    <section class="archive-controls-bar" aria-label="Archive Filters">
+      <div class="archive-filter-pills" role="group" aria-label="Filter projects by category">
+        <button class="archive-pill active" data-filter="all" aria-pressed="true">
+          <i class="fa-solid fa-layer-group"></i> All Systems (<span id="countAll">4</span>)
+        </button>
+        <button class="archive-pill" data-filter="aiml" aria-pressed="false">
+          <i class="fa-solid fa-brain"></i> Applied AI &amp; ML (<span id="countAiml">1</span>)
+        </button>
+        <button class="archive-pill" data-filter="systems" aria-pressed="false">
+          <i class="fa-solid fa-microchip"></i> Systems &amp; C++ (<span id="countSystems">2</span>)
+        </button>
+        <button class="archive-pill" data-filter="backend" aria-pressed="false">
+          <i class="fa-solid fa-server"></i> Backend &amp; Workflows (<span id="countBackend">1</span>)
+        </button>
       </div>
 
-      <div class="archive-grid" id="archive-grid">
-        <!-- Rendered by script.js -->
+      <div class="archive-search-box">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="text" id="archiveSearchInput" class="archive-search-input" placeholder="Filter by keyword, tech, or algorithm..." aria-label="Search repositories">
       </div>
+    </section>
 
+    <!-- Project Cards Grid -->
+    <section class="archive-cards-grid" id="archiveGrid" aria-label="Archived Projects List">
+      <p>Browse the <a href="https://github.com/Bhargav99bro?tab=repositories">GitHub repositories</a> if the project list is unavailable.</p>
+    </section>
+
+    <!-- Empty State Container -->
+    <div class="archive-empty-state" id="archiveEmptyState">
+      <div class="empty-icon"><i class="fa-solid fa-filter-circle-xmark"></i></div>
+      <h3 class="empty-title">No Matching Systems Found</h3>
+      <p class="empty-desc">No archived projects match your current search query. Try another keyword or reset filters.</p>
+      <button class="btn-card-primary" id="resetFiltersBtn" style="background: var(--color-crimson, #D51F35);">
+        <span>Reset All Filters</span>
+      </button>
     </div>
+
   </main>
 
-  <footer class="canvas-footer">
-    <div class="canvas-container footer-row">
-      <div>
-        <span>Bhargav B S &copy; 2026. Built with Vanilla CSS tokens & ES6+.</span>
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="flow-section" style="padding: 48px 0; border-top: 1px solid rgba(242, 237, 229, 0.08); background: #060608;">
+    <div class="flow-container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+      <div style="font-family: var(--font-mono, monospace); font-size: 12.5px; color: var(--color-steel, #8A8790);">
+        BHARGAV.OS &copy; 2026 &middot; Core Engineering Architecture &middot; PES College of Engineering
       </div>
-      <div style="display: flex; gap: 20px;">
-        <span>PES College of Engineering</span>
-        <span>Karnataka, India</span>
+      <div>
+        <a href="index.html" class="btn-card-ghost" style="padding: 6px 14px; font-size: 11px;">
+          <i class="fa-solid fa-arrow-left"></i> Return to Main Portfolio
+        </a>
       </div>
     </div>
   </footer>
 
-  <!-- Command Palette Modal -->
-  <div class="cmd-modal-backdrop" id="cmd-modal-backdrop" role="dialog" aria-modal="true" aria-label="Command Palette">
-    <div class="cmd-modal-window">
-      <div class="cmd-input-bar">
-        <i class="fa-solid fa-terminal" style="color: var(--accent-terracotta);"></i>
-        <input type="text" id="cmd-input-field" class="cmd-input-field" placeholder="Jump to exhibit, section, or link..." autocomplete="off">
-        <span class="kbd-tag">ESC</span>
-      </div>
-      <div class="cmd-list-items" id="cmd-list-items"></div>
-    </div>
-  </div>
-
-  <!-- External Creative Libraries -->
-  <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-  <!-- Core Scripts -->
+  <!-- Scripts -->
   <script src="js/projects-data.js"></script>
-  <script src="js/github-service.js"></script>
-  <script src="js/script.js"></script>
+
+  <script src="js/projects-archive.js"></script>
 </body>
 </html>

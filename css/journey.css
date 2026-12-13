@@ -1,0 +1,84 @@
+/* A passage is its own view timeline. Its layers never intercept page controls. */
+.gate10{position:relative;isolation:isolate;display:grid;place-items:center;overflow:clip;height:clamp(275px,42svh,510px);background:#08080a;color:#f2ede5;view-timeline:--door block}
+.gate10>div:not(.caption10){position:absolute;inset:0;pointer-events:none}
+.gate10 .depth10{inset:-8% 0!important;background:linear-gradient(#08080a 5%,#0c070a75 29%,#16080b82 64%,#08080a 95%),url(../assets/hall06.webp) 45% 44%/cover}
+.g4 .depth10{background-position:center,50% 68%}
+.g5 .depth10{background-position:center,30% 22%;opacity:.56}
+.g6 .depth10{background-position:center,50% 80%}
+.frame10{background:linear-gradient(90deg,#08080a,transparent 25% 75%,#08080a),linear-gradient(165deg,transparent 49%,#ff8b7430 49.2%,#1c1619 50%,#08080a 79%);clip-path:polygon(0 0,22% 0,9% 100%,91% 100%,78% 0,100% 0,100% 100%,0 100%)}
+.wall10{width:51%;background:linear-gradient(90deg,#070709 10%,transparent 68%,#4f2229 97%,#d51f35 99%,#ffac8c),repeating-linear-gradient(90deg,#131316 0 12%,#292429 12.2%,#08080a 12.5% 18%);clip-path:polygon(0 0,100% 0,100% 22%,96% 22%,96% 78%,100% 78%,100% 100%,0 100%);transform:translateX(-84%)}
+.east10{scale:-1 1;left:auto!important}
+.shaft10{background:linear-gradient(108deg,transparent 40%,#e716333d 49%,#ffb38a88 50%,#d51f3538 51%,transparent 60%);opacity:0}
+.caption10{position:relative;text-align:center;width:min(73%,1000px);text-shadow:0 3px 22px #000;overflow:hidden}
+.caption10 span{font:600 11px/2 monospace;letter-spacing:.23em;color:#ffb1ad}
+.caption10 h2{margin:12px 0 0;font:750 clamp(34px,5.1vw,92px)/1.04 Manrope,Arial,sans-serif;letter-spacing:-.055em;text-wrap:balance}
+@keyframes slab10{from{transform:translateX(0)}to{transform:translateX(-92%)}}
+@keyframes shaft10{0%{transform:translateX(-63%);opacity:0}50%{opacity:.9}100%{transform:translateX(63%);opacity:0}}
+@keyframes depth10{from{transform:scale(1.24) translateY(-5%)}to{transform:scale(1) translateY(6%)}}
+@keyframes type10{from{clip-path:inset(0 50%);transform:translateY(18px)}to{clip-path:inset(0);transform:none}}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+ .gate10 .wall10{animation:slab10 linear both;animation-timeline:--door;animation-range:cover 3% cover 40%}
+ .gate10 .depth10{animation:depth10 linear both;animation-timeline:--door}
+ .gate10 .shaft10{animation:shaft10 linear both;animation-timeline:--door;animation-range:cover 8% cover 53%}
+ .caption10{animation:type10 linear both;animation-timeline:--door;animation-range:cover 12% cover 38%}
+ .track08.seen09:before{animation:grow09 linear both;animation-timeline:view();animation-range:entry 0% cover 70%}
+ .seen09 .map09 button:nth-of-type(2){animation-delay:.45s}
+ .seen09 .map09 button:nth-of-type(3){animation-delay:.55s}
+ .seen09 .map09 button:nth-of-type(4){animation-delay:.65s}
+ .seen09 .map09 button:nth-of-type(5){animation-delay:.75s}
+ }
+}
+#exhibits .depth07{position:relative}
+#exhibits .panel07.front07{box-shadow:inset 0 2px #ffb79a77,0 18px 45px #0008,0 -12px 36px #d51f3512}
+#exhibits .front07 .source-map img{transform:scale(1.055)}
+#exhibits .front07 .source-map{background:radial-gradient(ellipse at 50% 0,#31181d,#0e0d11 74%)}
+#system>small:first-child,#records>small:first-child{padding-top:12px}
+#records,#lab10{scroll-margin-top:40px}
+#records .track08{padding-block:8px;background:linear-gradient(90deg,#28151c70,transparent)}
+.track08 h3{border-top:1px solid #ffffff14;padding-top:14px}
+#lab10{margin:70px 0 48px;scroll-margin-bottom:110px}
+#lab10 button,#lab10 textarea{font:600 14px/1.5 Manrope,Arial,sans-serif;color:#f2ede5;background:#171519;border:1px solid #55454b;border-radius:6px;min-height:44px;padding:10px 16px;cursor:pointer}
+#lab10 button[aria-pressed=true],#advance10:not(:disabled){background:#a7122b;border-color:#fa5268}
+#lab10 button:disabled{opacity:.55;cursor:default}
+#lab10 button:hover{border-color:#feb2b6}
+#lab10 button,#lab10 textarea,#lab10 input{scroll-margin-block:115px}
+.modes10{display:flex;gap:6px;flex-wrap:wrap}
+.bench10{padding:clamp(14px,3vw,38px);border-block:1px solid #72444b;margin:16px 0;background:linear-gradient(118deg,#18161afc,#130d11d9),url(../assets/hall06.webp) center/cover}
+.bench10 h3{margin-top:0}
+.bench10 output,.bench10 a{display:block;margin:18px 0 4px}
+.bench10 output{font:14px/1.7 monospace;color:#ffbdbe;margin-bottom:14px}
+#bars10{height:155px;display:flex;align-items:end;gap:2%;border-bottom:1px solid #c45161}
+#bars10 span{flex:1;text-align:center;padding:4px;background:linear-gradient(#62565b,#231f24);border-top:2px solid #e6dcd4}
+#bars10 .pair10{background:linear-gradient(#c62139,#581522)}
+#lab10 textarea{display:block;width:100%;height:125px;resize:vertical;font-family:monospace;cursor:text}
+.bench10 svg{display:block;width:min(100%,540px)}
+.bench10 input{accent-color:#d51f35;width:18px;height:18px}
+.back10{color:#ff96a0;display:inline-block;margin-bottom:16px}
+.archive-main-container{border-left:1px solid #d51f3545}
+.gate10:after{content:"";position:absolute;inset:0;background:linear-gradient(#08080a,transparent 15% 85%,#08080a);pointer-events:none}
+.g4 .depth10{background-size:cover,145% auto;background-position:center,100% 51%}
+.g4 .wall10{clip-path:polygon(0 0,90% 0,90% 15%,94% 15%,94% 33%,100% 33%,100% 67%,94% 67%,94% 85%,90% 85%,90% 100%,0 100%)}
+.g5 .depth10{background-size:cover,180% auto;background-position:center,0 40%;opacity:.7}
+.g5 .wall10{opacity:.55;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+.g6 .depth10{background-size:cover,120% auto;background-position:center,40% 93%}
+.g6 .wall10{clip-path:polygon(0 0,89% 0,100% 100%,0 100%)}
+.g6 .caption10 span{color:#ffd4bc}
+@media(min-width:901px){
+ .g4 .caption10{text-align:right;padding-right:3%}
+ .g5 .caption10{text-align:left;padding-left:6%}
+}
+@media(max-width:650px){
+ .g4 .depth10,.g5 .depth10,.g6 .depth10{background-size:cover,auto 145%}
+}
+#about{padding-block:clamp(80px,11vw,172px)}
+#contact{background:linear-gradient(#08080a,#08080ae8 54%,#08080af9),url(../assets/hall06.webp) center/cover}
+@media(max-width:650px){
+ .caption10{width:83%}
+ .caption10 span{font-size:10px}
+ #lab10 .modes10 button{padding:8px;font-size:12px}
+ #lab10 button{padding:9px;font-size:13px}
+ .bench10 h3{font-size:19px}
+ .gate10{height:34svh;min-height:240px}
+}
+

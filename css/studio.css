@@ -1,0 +1,60 @@
+#hero.stage08{position:fixed;inset:0 0 auto;width:100%;transition:none}
+#heroFullBodyCharacter:before{display:none}
+.move08,.zoom08,.arrival08{position:absolute;inset:0;transition:none;isolation:isolate}
+.move08,.zoom08{}
+.zoom08{transform-origin:47.7% 22.5%}
+.arrival08{transform-origin:50% 98%}
+#hero:not([inert]) #shadow06{opacity:var(--ground,1)!important}
+#hero:not([inert]) .arrival08:before{content:"";position:absolute;inset:0;translate:1.5px 0;background:linear-gradient(140deg,transparent 10%,#ff4855ba 54%,#d51f3530);mask:url(../assets/images/bhargav-os-character-v1-lossless.webp) center/contain no-repeat}
+.meta07 a,.lab08 a{color:#ff8994;text-decoration:none;font:600 13px/1.5 Manrope,Arial,sans-serif;letter-spacing:0;text-transform:none}
+.meta07 a{margin-left:auto;white-space:nowrap;padding:5px 0;font-size:12px}
+.meta07:after{display:none}
+.lab08 a:hover,.meta07 a:hover{color:white;text-decoration:underline}
+.paper08{background:#08080a;margin:0}
+.lab08{width:min(1060px,82%);margin:auto;color:#f2ede5;font:16px/1.65 Manrope,Arial,sans-serif;padding:6vh 0 10vh;scroll-margin-top:60px}
+.lab08 small,.lab08 figcaption,.lab08 b{display:block;font:12px/1.7 monospace;color:#ff8994;text-transform:uppercase;letter-spacing:.1em}
+.lab08>small,.lab08>div>small{padding-top:80px}
+.lab08 h1,.lab08 h2{font:750 clamp(36px,5vw,76px)/1.06 Manrope,Arial,sans-serif;letter-spacing:-.055em;margin:18px 0 36px}
+.lab08 h3{font-size:22px;margin:24px 0 6px}
+.lab08 p{color:#d3cdd0;margin:6px 0 18px;max-width:62ch}
+.lab08 details,.row08,.paper08 .pair08{border-top:1px solid #ffffff27}
+.lab08 summary{cursor:pointer;padding:19px 32px 19px 0;position:relative;list-style:none;font-weight:600}
+.lab08 summary:after{content:'+';position:absolute;right:8px;color:#ff8994}
+.lab08 details[open] summary:after{content:'−'}
+.lab08 details[open],.lab08 summary:hover{background:linear-gradient(110deg,#d51f3512,transparent)}
+.pair08{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:6%;padding:28px 4%}
+.pair08 svg,.pair08 img{display:block;width:100%;max-width:460px;margin:auto}
+.pair08 figure{margin:0;text-align:center}
+.pair08 figcaption{margin-top:14px}
+.row08{display:grid;grid-template-columns:4% 24% 44% 19%;gap:3%;padding:23px 0;align-items:baseline}
+.row08 span{color:#cdc8c7;font-size:15px}
+.track08{border-left:1px solid #d51f35;padding-left:24px;margin:32px 0}
+.track08 h3:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#d51f35;margin:0 20px 3px -29px}
+.paper08 header{display:flex;justify-content:space-between;margin:18px 0}
+.paper08 .pair08{margin-top:42px}
+@media(max-width:800px){
+.lab08{width:89%;font-size:15px}
+.pair08,.row08{grid-template-columns:1fr;gap:12px}
+.pair08 svg{max-width:300px}
+.meta07{letter-spacing:0;gap:6px;font-size:9px}
+.meta07 a{font-size:11px}
+.lab08 summary{font-size:14px}
+}
+@media(min-width:821px) and (max-width:1150px) and (max-height:850px){
+ #exhibits{padding-top:16px}
+ .heading07{margin-bottom:12px}
+ .controls07{margin-top:12px}
+ .meta07{margin-bottom:8px}
+}
+@media(max-width:480px){
+ #exhibits{padding-top:14px}
+ .panel07 .source-map,.panel07 .morph-visual-card{height:99px;margin-bottom:6px}
+ .meta07{margin-bottom:4px}
+ .panel07 .cinematic-project-desc{margin-bottom:8px}
+ .show07{padding-bottom:52px}
+}
+@media(max-width:1150px){
+ #system{padding-top:12px}
+ #system>small:first-child{padding-top:28px}
+ #system summary,.lab08 a{scroll-margin-bottom:105px}
+}
