@@ -36,3 +36,52 @@
 #hero.moving09 :is(.room06,.motes13),.inMotion11 :is(.ray13,.plate13){will-change:transform,opacity}
 #progress13{contain:layout style}
 @media(max-width:760px){.plate13{background-position:37% center}}
+
+@media(max-width:820px){
+ #exhibits{--panel:min(90vw,540px);padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+ #showTitle07,.caption10 h2{font-size:clamp(26px,7.2vw,42px);line-height:1.06}
+ .kicker07{font-size:12px;letter-spacing:.08em}
+ .panel07{padding:16px}
+ .panel07 .cinematic-project-title{font-size:clamp(23px,6vw,29px);line-height:1.13}
+ .panel07 .cinematic-project-desc{font-size:15px;line-height:1.5}
+ .panel07 .cinematic-project-subtitle{font-size:14px}
+ .panel07 .source-map,.panel07 .morph-visual-card{height:clamp(142px,40vw,220px);margin-bottom:12px}
+ .panel07 .cap-pill,.panel07 figcaption,.meta07{font-size:11px}
+ .meta07{flex-wrap:wrap;letter-spacing:0}
+ .meta07 a,.lab08 a,#about a,#contact a{display:inline-flex;align-items:center;min-height:48px}
+ .meta07 a,.panel07 .cinematic-project-actions a,#exhibits .btn-archive-cta{font-size:13px;min-height:48px}
+ .panel07 .cinematic-project-actions{gap:8px;flex-wrap:wrap;margin:0 0 14px}
+ .panel07 .cinematic-project-metrics,.panel07 .cinematic-project-tags{order:1}
+ .panel07 .cinematic-project-tags{margin-bottom:0}
+ .controls07,.controls07 .morph-pills-indicator{gap:6px}
+ #exhibits .controls07 button,#exhibits .controls07 .morph-pill{height:48px;width:48px;min-width:48px;font-size:14px}
+ .map09 button{font-size:14px;min-height:48px}
+ .lab08,.lab08 p,.row08 span,#about .dossier-grid p:not(:first-child),#contact p{font-size:16px;line-height:1.55}
+ .lab08 a,#about a{font-size:15px}
+ #lab10 button,#lab10 .modes10 button,#contact button,#contact .btn-cinematic-primary{min-height:48px;min-width:48px;font-size:14px}
+ #lab10>small{padding-top:20px}
+ #lab10 h2{margin:12px 0 22px}
+ #lab10 .modes10{display:grid;grid-template-columns: .8fr 1.1fr 1.25fr}
+ #lab10 .modes10 button{padding:6px 2px;font-size:13px;letter-spacing:-.02em}
+ #lab10 textarea,#lab10 input{font-size:16px}
+ .chapter5 .seal11 h2,.signal11 h2{font-size:clamp(30px,8vw,44px)}
+ .terminal11 .data11 :is(button,a){min-width:48px;min-height:48px}
+ .terminal11 .data11 .pager11{flex-wrap:wrap}
+ .flow-section :is(a,button),.lab08 a,.controls07,.panel07 a{scroll-margin-block:100px}
+}
+
+@media(max-width:820px){
+ .gallery07{display:flex;flex-direction:column}
+ .controls07{order:-1;margin:0 auto 16px}
+ .panel07 .metric-label{font-size:11px}
+ .panel07 .metric-val,.panel07 .cap-pill{font-size:12px}
+ .panel07 .cinematic-project-actions a{padding-inline:8px;letter-spacing:0}
+ #contact .btn-cinematic-link{display:inline-flex;align-items:center;min-height:48px}
+ #about .dossier-grid{gap:12px}
+ #about #aboutTitle{margin-bottom:8px}
+ #about .system-header-strip{margin-bottom:24px}
+ #about .system-step-indicator,#contact .system-step-indicator{font-size:12px;letter-spacing:.07em}
+}
+@media(max-width:768px) and (prefers-reduced-motion:no-preference){
+ .run11{height:60svh}
+}

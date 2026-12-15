@@ -26,13 +26,24 @@ document.addEventListener('DOMContentLoaded',()=>{
   let h=0,x=0,y=0,zoom=1,previous=-1
   const clamp=n=>Math.min(1,Math.max(0,n))
   const ease=n=>{n=clamp(n);return n*n*(3-2*n)}
+  const portraitLayout=matchMedia('(max-width:768px)')
+  const title=$('.brush-title-svg')
+  const desktopBox=title.getAttribute('viewBox')
+  function fitTitle(){
+    // Retain the authored SVG layers. Fit their actual advance on narrow screens.
+    const advance=title.querySelector('text').getComputedTextLength()
+    title.setAttribute('viewBox',portraitLayout.matches && advance ? '-16 0 '+(advance+32)+' 160' : desktopBox)
+  }
+  portraitLayout.addEventListener('change',fitTitle)
+  document.fonts.ready.then(fitTitle)
+  fitTitle()
   function measure(){
     hero.classList.toggle('stage08',!motion.matches)
     const r=anchor.getBoundingClientRect()
     h=hero.offsetHeight
     space.style.height=motion.matches?'0px':h+'px'
-    x=hero.clientWidth/2-r.left-r.width*.477
-    y=hero.clientHeight/2-r.top-r.height/2
+    x=hero.clientWidth/2-r.left-r.width*(portraitLayout.matches?474/1024:.477)
+    y=hero.clientHeight*(portraitLayout.matches ? .47 : .5)-r.top-r.height/2
     zoom=Math.min(3.65,2.05*h/r.height)
     previous=-1
     update()
@@ -52,7 +63,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     hero.style.visibility=fade===1?'hidden':''
     for(const block of text){
       block.style.opacity=1-ease(p/.235)
-      block.style.translate=p?ease(p/.32)*6+'vw 0':''
+      block.style.translate=!p?'':portraitLayout.matches?'0 '+(block===text[0]?-1:1)*ease(p/.32)*18+'px':ease(p/.32)*6+'vw 0'
       block.style.visibility=p>.24?'hidden':''
     }
     move.style.transform='translate3d('+x*center+'px,'+y*center+'px,0)'
@@ -61,7 +72,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     shadow.style.setProperty('--ground',1-ease(push*3))
     // Leave the entrance transform entirely to GSAP. The room moves only during departure.
     const drift=ease(p/.61)
-    room.style.translate=drift?(-.28*drift)+'% 0':''
+    room.style.translate=portraitLayout.matches?'':drift?(-.28*drift)+'% 0':''
 
     dust13.style.opacity=.75*Math.sin(Math.PI*drift)
     dust13.style.transform='translate3d('+drift*34+'px,'+drift*(-54)+'px,0)'
@@ -218,8 +229,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   const railHeader=document.getElementById('tacticalHeader')
   new IntersectionObserver(([entry])=>{
-    railHeader.classList.toggle('cinema11',entry.isIntersecting)
-    if(!entry.isIntersecting)setPanel(false)
+    const onStage=entry.intersectionRatio>=.15
+    terminal.classList.toggle('inView',onStage)
+    railHeader.classList.toggle('cinema11',onStage)
+    if(!onStage)setPanel(false)
   },{threshold:.15}).observe(document.getElementById('exhibits'))
   terminal.querySelectorAll('[data-shift]').forEach(el=>{
     el.onclick=()=>select(index+Number(el.dataset.shift))

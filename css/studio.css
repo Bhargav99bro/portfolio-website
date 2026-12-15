@@ -58,3 +58,5 @@
  #system>small:first-child{padding-top:28px}
  #system summary,.lab08 a{scroll-margin-bottom:105px}
 }
+
+@media(max-width:768px){.paper08 .lab08{font-size:16px}.paper08 header{gap:12px;flex-wrap:wrap}.paper08 a{display:inline-flex;align-items:center;min-height:48px;font-size:15px}.paper08 .pair08{padding-inline:0}.paper08 .pair08 figure{min-width:0}}

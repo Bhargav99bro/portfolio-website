@@ -58,6 +58,7 @@
   <!-- Local Fonts & Canonical Design Tokens -->
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/fonts.css">
+  <link rel="preload" as="image" media="(max-width:768px)" href="assets/mobile06.webp">
   <link rel="preload" as="image" href="assets/images/bhargav-os-character-v1-lossless.webp" type="image/webp">
 
   <!-- Production Stylesheets -->
@@ -158,7 +159,16 @@
   <button id="skip06" class="control06" hidden>Skip intro ↗</button>
   <div id="progress13" role="progressbar" aria-label="Portfolio chapter" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-valuetext="1 of 6 · Awakening">
  <span>01</span><i></i><i></i><i></i><i></i><i></i><i></i></div>
- <main id="canvas-main">
+ <aside class="terminal11" aria-label="Exhibit systems">
+<button id="toggle11" aria-expanded="false" aria-controls="readout11" aria-label="Open Exhibit Systems" title="Open Exhibit Systems">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M9 4v16"/><path class="arrow12" d="m14 9 3 3-3 3"/></svg></button>
+<div id="readout11" inert><div><div class="data11">
+<button id="dismiss11" aria-label="Close exhibit systems">×</button>
+<div role="status" aria-atomic="true"><small></small><h3></h3><p></p><strong></strong><div class="stack11"></div></div>
+<div class="pager11"><button data-shift="-1" aria-label="Previous exhibit">←</button><a class="study11">Case study ↗</a><button data-shift="1" aria-label="Next exhibit">→</button></div>
+<nav aria-label="Exhibition shortcuts"><a href="#system">System ↓</a><a href="#contact">Open Channel ↓</a></nav>
+</div></div></div></aside>
+  <main id="canvas-main">
 
     <!-- ==========================================================================
          ACT I: THE CINEMATIC HERO & SCENE INTRO SEQUENCE (FIGMA 01-04)
@@ -254,15 +264,7 @@
     </section>
 
     <section id="exhibits" aria-labelledby="showTitle07">
-      <aside class="terminal11" aria-label="Exhibit systems">
-<button id="toggle11" aria-expanded="false" aria-controls="readout11" aria-label="Open Exhibit Systems" title="Open Exhibit Systems">
-<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M9 4v16"/><path class="arrow12" d="m14 9 3 3-3 3"/></svg></button>
-<div id="readout11" inert><div><div class="data11">
-<button id="dismiss11" aria-label="Close exhibit systems">×</button>
-<div role="status" aria-atomic="true"><small></small><h3></h3><p></p><strong></strong><div class="stack11"></div></div>
-<div class="pager11"><button data-shift="-1" aria-label="Previous exhibit">←</button><a class="study11">Case study ↗</a><button data-shift="1" aria-label="Next exhibit">→</button></div>
-<nav aria-label="Exhibition shortcuts"><a href="#system">System ↓</a><a href="#contact">Open Channel ↓</a></nav>
-</div></div></div></aside><div class="show07">
+<div class="show07">
         <header class="heading07"><div><div class="kicker07">CHAPTER 02　/　THE EXHIBITION</div>
         <h2 id="showTitle07">Selected Engineering Work</h2></div>
         <a class="btn-archive-cta" href="projects.html">

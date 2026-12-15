@@ -42,9 +42,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f2ede5;outline-offset:4p
  #hero .v3-hero-pretitle{font-size:clamp(9px,2.55vw,12px);letter-spacing:.13em}
 }
 @media(max-width:768px){
- #hero .editorial-top-block{padding-right:2px}
- #heroFullBodyCharacter{margin-top:16px}
- #replay06,#skip06{top:7px;padding:5px 11px;min-height:34px}
+
  .source-map figcaption{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -68,4 +66,25 @@ html{scroll-padding-bottom:90px}
 }
 @media(min-width:769px){
  .projects-section-title{line-height:1.06}
+}
+
+@media(max-width:768px){
+ #tacticalNav{padding:4px 7px;gap:4px;height:58px}
+ #tacticalNav :is(.island-nav-link,.island-action-btn,.island-cmd-btn){min-width:48px;min-height:48px;padding:4px 7px;font-size:11px}
+ #tacticalNav .island-nav-link .nav-icon{font-size:15px}
+ #tacticalNav .island-action-btn .action-icon{font-size:16px}
+ #cmd-input-field{min-width:0;min-height:48px;font-size:16px}
+ #cmd-list-items [role=option],#cmd-list-items .cmd-option{min-height:48px}
+ .archive-controls-bar .archive-filter-pills .archive-pill{min-height:48px;font-size:13px}
+ #resetFiltersBtn,.archive-main-container .btn-card-primary,#archiveGrid :is(a,button),.archive-main-container input{min-height:48px;font-size:14px}
+ .archive-main-container input{font-size:16px}
+ .skip-intro-link,.flow-section .text-link{display:inline-flex;align-items:center;min-height:48px}
+}
+@media(max-width:540px){
+ #tacticalHeader.cinema11{left:calc(50% + 28px)}
+ #tacticalHeader.cinema11 #tacticalNav{max-width:calc(100vw - 70px);padding-inline:4px;gap:2px}
+ #tacticalHeader.cinema11 .action-text{display:none}
+ #tacticalHeader.cinema11 .island-action-btn{width:48px}
+ #tacticalHeader.cinema11 .island-nav-link{padding-inline:3px;font-size:10.5px}
+ #tacticalHeader.cinema11 .island-nav-list{gap:2px}
 }
