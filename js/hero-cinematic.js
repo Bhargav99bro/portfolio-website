@@ -209,11 +209,23 @@ document.addEventListener('DOMContentLoaded',()=>{
     toggle.setAttribute('aria-expanded',String(open))
     toggle.title=(open?'Close':'Open')+' Exhibit Systems'
     toggle.setAttribute('aria-label',toggle.title)
-    if(open)window.addEventListener('scroll',retract,{passive:true})
-    else window.removeEventListener('scroll',retract)
     if(!open&&readout.contains(document.activeElement))toggle.focus({preventScroll:true})
   }
-  function retract(){setPanel(false)}
+  const desktopDock=matchMedia('(min-width:1025px)')
+  let restoreTimer
+  function restoreToggle(){
+    clearTimeout(restoreTimer)
+    toggle.classList.remove('retracting')
+  }
+  function retract(){
+    if(!readout.inert)setPanel(false)
+    if(!desktopDock.matches)return
+    toggle.classList.add('retracting')
+    clearTimeout(restoreTimer)
+    restoreTimer=setTimeout(restoreToggle,160)
+  }
+  desktopDock.addEventListener('change',restoreToggle)
+  toggle.addEventListener('focus',restoreToggle)
   toggle.onclick=()=>setPanel(readout.inert)
   terminal.querySelector('#dismiss11').onclick=()=>setPanel(false)
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!readout.inert)setPanel(false)})
@@ -232,7 +244,12 @@ document.addEventListener('DOMContentLoaded',()=>{
     const onStage=entry.intersectionRatio>=.15
     terminal.classList.toggle('inView',onStage)
     railHeader.classList.toggle('cinema11',onStage)
-    if(!onStage)setPanel(false)
+    if(onStage)window.addEventListener('scroll',retract,{passive:true})
+    else{
+      window.removeEventListener('scroll',retract)
+      restoreToggle()
+      setPanel(false)
+    }
   },{threshold:.15}).observe(document.getElementById('exhibits'))
   terminal.querySelectorAll('[data-shift]').forEach(el=>{
     el.onclick=()=>select(index+Number(el.dataset.shift))
