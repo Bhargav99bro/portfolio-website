@@ -219,12 +219,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   function retract(){
     if(!readout.inert)setPanel(false)
-    if(!desktopDock.matches)return
     toggle.classList.add('retracting')
     clearTimeout(restoreTimer)
     restoreTimer=setTimeout(restoreToggle,160)
   }
-  desktopDock.addEventListener('change',restoreToggle)
+  // The panel follows document scrolling, independent of chapter visibility.
+  document.addEventListener('scroll',retract,{passive:true})
   toggle.addEventListener('focus',restoreToggle)
   toggle.onclick=()=>setPanel(readout.inert)
   terminal.querySelector('#dismiss11').onclick=()=>setPanel(false)
@@ -240,16 +240,16 @@ document.addEventListener('DOMContentLoaded',()=>{
     terminal.dataset.project=card.id
   }
   const railHeader=document.getElementById('tacticalHeader')
+  // Only the tactical rail changes mode at the exhibition boundary.
+  let exhibiting=false
+  function syncRail(){
+    railHeader.classList.toggle('cinema11',exhibiting||!desktopDock.matches)
+  }
+  desktopDock.addEventListener('change',syncRail)
+  syncRail()
   new IntersectionObserver(([entry])=>{
-    const onStage=entry.intersectionRatio>=.15
-    terminal.classList.toggle('inView',onStage)
-    railHeader.classList.toggle('cinema11',onStage)
-    if(onStage)window.addEventListener('scroll',retract,{passive:true})
-    else{
-      window.removeEventListener('scroll',retract)
-      restoreToggle()
-      setPanel(false)
-    }
+    exhibiting=entry.intersectionRatio>=.15
+    syncRail()
   },{threshold:.15}).observe(document.getElementById('exhibits'))
   terminal.querySelectorAll('[data-shift]').forEach(el=>{
     el.onclick=()=>select(index+Number(el.dataset.shift))

@@ -60,8 +60,8 @@ body{overflow-x:clip}
  }
 }
 
-.terminal11{position:fixed;z-index:1100;left:max(24px,env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom,0px));top:auto;translate:none;width:48px;height:48px;display:none;color:#f2ede5;pointer-events:none;font:14px/1.55 Manrope,sans-serif}
-.terminal11.inView{display:block}
+.terminal11{position:fixed;z-index:1100;left:max(24px,env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom,0px));top:auto;translate:none;width:48px;height:48px;display:block;color:#f2ede5;pointer-events:none;font:14px/1.55 Manrope,sans-serif}
+
 .terminal11 button,.terminal11 a{min-width:48px;pointer-events:auto;cursor:pointer;color:#ffabb0;font:600 13px Manrope,sans-serif;min-height:48px}
 #toggle11{position:fixed;top:auto;bottom:inherit;left:inherit;translate:none;width:48px;height:48px;padding:0;display:grid;place-items:center;color:#f2ede5;background:#08080af5;border:1px solid #d51f3580;border-radius:50%;z-index:2}
 #toggle11:hover,#toggle11[aria-expanded=true]{border-color:#d51f35}
@@ -87,14 +87,24 @@ body{overflow-x:clip}
 @media(min-width:1025px){
  /* Keep the hit target centred independently of the scroll transform. */
  #toggle11{top:calc(50% - 24px);bottom:auto}
- #toggle11.retracting{opacity:.22}
  #readout11{left:58px;width:clamp(238px,calc(27.5vw - 94px),340px)}
+ /* The rail and the global toggle share the left edge. Keep the centre slot clear. */
+ #tacticalHeader:not(.cinema11),#tacticalHeader.cinema11:focus-within{translate:0 calc(-50% - 34px)}
  #tacticalHeader{transition:translate .28s ease}
  #tacticalHeader.cinema11:not(:focus-within){translate:-170% 0}
 }
-@media(min-width:1025px) and (prefers-reduced-motion:no-preference){
+@media(min-width:1025px) and (max-width:1365px){
+ /* Clear the Core heading on narrower laptops. */
+ #tacticalHeader:not(.cinema11),#tacticalHeader.cinema11:focus-within{translate:0 calc(50% + 34px)}
+}
+@media(min-width:1025px) and (max-height:680px){
+ #tacticalHeader:not(.cinema11),#tacticalHeader.cinema11:focus-within{translate:58px 0}
+}
+.waiting06 .terminal11{visibility:hidden}
+#toggle11.retracting{opacity:.22}
+@media(prefers-reduced-motion:no-preference){
  #toggle11{transition:opacity .18s ease,transform .18s ease}
- #toggle11.retracting{transform:translateX(-22px) scale(.54)}
+ #toggle11.retracting{transform:translateX(max(-22px,-4vw)) scale(.54)}
 }
 @media(min-width:851px) and (max-width:1250px){
 
