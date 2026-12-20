@@ -82,3 +82,19 @@
  .gate10{height:34svh;min-height:240px}
 }
 
+
+/* New project evidence follows the established gallery without changing its orbit. */
+.recent-projects07{width:min(100%,1120px);margin:64px auto 12px;padding-inline:16px}
+.recent-projects07 h3{font-size:clamp(1.45rem,3vw,2.2rem);margin:.55rem 0 1.25rem}
+.recent-projects07 ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;gap:16px;margin:0;padding:0}
+.recent-projects07 li{padding:clamp(15px,2vw,24px);background:#161417;border:1px solid #41373a;border-top-color:#893546;border-radius:6px}
+.recent-projects07 small,.experience-training h3{color:#f2ede5}
+.recent-projects07 h4{color:#f2ede5;margin:10px 0;font-size:1.22rem}
+.recent-projects07 p,.experience-training p{color:#c9bec2;line-height:1.6}
+.recent-projects07 a{display:block;width:fit-content;margin-top:8px;color:#ff9dab;text-underline-offset:3px;padding-block:6px}
+.experience-training{margin-top:18px;padding-top:12px;border-top:1px solid #55454b}
+#lab10 .validation-controls10{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#csv10{display:block;box-sizing:border-box;width:100%;font-family:monospace;margin:6px 0 12px;resize:vertical}
+@media(max-width:720px){.recent-projects07 ul{grid-template-columns:1fr}}
+@media(max-width:820px){#records #lab10 .modes10{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.archive-workflow{display:flex;flex-wrap:wrap;gap:3px 22px;margin:8px 0 0;padding-left:20px;color:#f2ede5;line-height:1.5}

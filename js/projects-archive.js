@@ -41,6 +41,8 @@
       setBadge('countAiml', aimlCount);
       setBadge('countSystems', systemsCount);
       setBadge('countBackend', backendCount);
+      setBadge('countData', projects.filter(p => p.category === 'data').length);
+      setBadge('countMobile', projects.filter(p => p.category === 'mobile').length);
     }
     updatePillCounts();
 
@@ -91,9 +93,11 @@
         if (p.images?.[0]) {
           visualHtml = `
             <div class="card-visual-wrapper">
-              <img src="${p.images[0]}" alt="${p.title} Real Terminal Screenshot" loading="lazy">
+              <img src="${p.images[0]}" alt="${p.title} screenshot" loading="lazy">
             </div>
           `;
+        } else if (p.steps?.length) {
+          visualHtml = '<div class="card-arch-box" aria-label="Workflow"><span class="arch-tag">WORKFLOW</span><ol class="archive-workflow">' + p.steps.map(step => '<li>' + step + '</li>').join('') + '</ol></div>';
         } else {
           visualHtml = '<figure class="source-map"><figcaption>REPOSITORY DIAGRAM</figcaption><img loading="lazy" width="346" height="158" src="assets/vectors/world-' + p.id + '.svg" alt="' + p.title + ' source modules"></figure>'
         }

@@ -1,185 +1,306 @@
-/**
- * projects-data.js
- * Verified Project Schema & Evidence Registry for Bhargav B S
- *
- * STRICT ACCURACY:
- * - Only real completed projects with verified repositories.
- * - RECLAIM accurately described as Autonomous Revenue Recovery Agent (verified from codebase).
- * - Zero non-existent projects.
- */
-
+/** Verified, public project records used by the BHARGAV.OS project archive. */
 window.PORTFOLIO_DATA = {
-  profile: {
-    name: "Bhargav B S",
-    title: "Software Engineer • AI/ML • Systems",
-    headline: "Building deterministic software systems, compiler tooling, and applied machine learning applications that solve real problems.",
-    bio: "Software developer and Computer Science student at PES College of Engineering, Mandya. Focused on AST static analysis, compiler diagnostics, algorithmic systems, and autonomous backend workflows.",
-    email: "bhargavpes9880@gmail.com",
-    github: "https://github.com/Bhargav99bro",
-    linkedin: "https://www.linkedin.com/in/bhargav-b-s-916a39340/",
-    portfolioUrl: "https://bhargav99bro.github.io/portfolio-website/",
-    resumeUrl: "assets/resume/bhargav_resume.pdf",
-    location: "Karnataka, India"
+  "profile": {
+    "name": "Bhargav B S",
+    "title": "Software Engineering · Data · Applied AI",
+    "headline": "Backend services, developer tools and data workflows with results you can verify.",
+    "bio": "Final-year B.E. CSE (AI & ML) student at PES College of Engineering, Mandya. Project work spans backend engineering, data quality, applied AI and Android.",
+    "email": "bhargavpes9880@gmail.com",
+    "github": "https://github.com/Bhargav99bro",
+    "linkedin": "https://www.linkedin.com/in/bhargav-b-s/",
+    "portfolioUrl": "https://bhargav99bro.github.io/portfolio-website/",
+    "resumeUrl": "assets/resume/bhargav_resume.pdf",
+    "location": "Karnataka, India"
   },
-
-  // Verified Real Completed Projects (Backed by Real GitHub Repositories)
-  completedProjects: [
+  "completedProjects": [
     {
-      id: "ai-code-quality-analyzer",
-      title: "AI Code Quality Analyzer",
-      subtitle: "Rule-Based Checks & Machine Learning",
-      category: "aiml",
-      categoryLabel: "Applied AI & DevTools",
-      accentColor: "#e05a3e", // Terracotta
-      accentGlow: "rgba(224, 90, 62, 0.15)",
-      status: "COMPLETED",
-      githubRepo: "AI-Code-Quality-Analyzer",
-      githubUrl: "https://github.com/Bhargav99bro/AI-Code-Quality-Analyzer",
-      // Streamlit fails loading model.pkl at https://ai-code-quality-analyzer-m3e3b2eucxjndnhtvwrmyw.streamlit.app/
-      liveDemo: null,
-      guideUrl: "https://github.com/Bhargav99bro/AI-Code-Quality-Analyzer#readme",
-      shortDesc: "The Streamlit app checks naming and debug prints, estimates time complexity and predicts a code quality score from source features.",
-      techStack: ["Python", "Streamlit", "scikit-learn", "Static Analysis", "Code Metrics"],
-      featured: true,
-      exhibitNumber: "01",
-      evidence: {
-        problem: "A quality score alone gives developers little guidance on what to change.",
-        solution: "I paired rule-based suggestions with a model that uses counts of lines, loops, print calls, functions and unclear variable names."
+      "id": "datagate",
+      "title": "DataGate",
+      "subtitle": "CSV Validation Before Reporting",
+      "category": "data",
+      "categoryLabel": "Data Engineering",
+      "exhibitNumber": "05",
+      "status": "COMPLETED",
+      "githubRepo": "DataGate",
+      "githubUrl": "https://github.com/Bhargav99bro/DataGate",
+      "guideUrl": "https://github.com/Bhargav99bro/DataGate/blob/main/docs/WALKTHROUGH.md",
+      "shortDesc": "Checks synthetic order and return uploads, blocks invalid batches, and writes accepted events to SQLite before refreshing published metrics.",
+      "techStack": [
+        "Python",
+        "SQLite",
+        "CSV",
+        "unittest"
+      ],
+      "steps": [
+        "CSV upload",
+        "Row checks",
+        "Atomic publish"
+      ],
+      "evidence": {
+        "problem": "A duplicate or invalid row can distort totals if it reaches the dashboard.",
+        "solution": "Reject the whole batch, show the failed rule and line, and recognize an identical upload so it is not counted twice."
       }
     },
     {
-      id: "sorting-visualizer-cpp",
-      title: "C++ Console Sorting Visualizer",
-      subtitle: "Algorithm Engine with Real-Time ANSI Terminal Rendering",
-      category: "systems",
-      categoryLabel: "Systems & Algorithms (C++)",
-      accentColor: "#059669", // Emerald
-      accentGlow: "rgba(5, 150, 105, 0.15)",
-      status: "COMPLETED",
-      githubRepo: "sorting-visualizer-cpp",
-      githubUrl: "https://github.com/Bhargav99bro/sorting-visualizer-cpp",
-      liveDemo: null,
-      images: ["assets/images/projects/sorting1.png", "assets/images/projects/sorting2.png"],
-      shortDesc: "Choose bubble, selection, insertion or quick sort and watch a random array change as colored bars in the terminal.",
-      techStack: ["C++", "Data Structures", "Algorithms", "ANSI Terminal Engine", "ASCII Visualization"],
-      featured: true,
-      exhibitNumber: "02",
-      evidence: {
-        problem: "A sorted result hides the intermediate steps that distinguish sorting algorithms.",
-        solution: "I redraw the array as horizontal ASCII bars and let the viewer adjust the animation speed."
+      "id": "framecraft",
+      "title": "Framecraft",
+      "subtitle": "AI Image Generation & Editing",
+      "category": "aiml",
+      "categoryLabel": "Applied AI",
+      "exhibitNumber": "06",
+      "status": "COMPLETED",
+      "githubRepo": "framecraft",
+      "githubUrl": "https://github.com/Bhargav99bro/framecraft",
+      "guideUrl": "https://github.com/Bhargav99bro/framecraft#readme",
+      "shortDesc": "An image creation and editing workspace with sample outputs for demo mode and configured fal image models for live requests.",
+      "techStack": [
+        "JavaScript",
+        "Node.js",
+        "fal",
+        "AI Image Editing"
+      ],
+      "steps": [
+        "Prompt or image",
+        "Model or sample",
+        "Output preview"
+      ],
+      "evidence": {
+        "problem": "A reviewer should be able to see the workflow without a paid API key.",
+        "solution": "Sample mode exercises the interface without a live provider call. The repo also documents local image generation and editing with configured access."
       }
     },
     {
-      id: "codebase-intelligence-engine",
-      title: "Codebase Intelligence Engine",
-      subtitle: "Deterministic Codebase Analysis & Graph Diagnostics Platform",
-      category: "systems",
-      categoryLabel: "Compiler Tools & Static Analysis",
-      accentColor: "#2563eb", // Royal Cobalt
-      accentGlow: "rgba(37, 99, 235, 0.15)",
-      status: "COMPLETED",
-      githubRepo: "codebase-intelligence-engine",
-      githubUrl: "https://github.com/Bhargav99bro/codebase-intelligence-engine",
-      liveDemo: null,
-      shortDesc: "Deterministic codebase intelligence platform that parses multi-file Python repositories to construct module dependency call graphs, detect circular import chains, and generate structural health diagnostics.",
-      techStack: ["Python", "FastAPI", "TypeScript", "AST Parsing", "Graph Algorithms", "Docker"],
-      featured: true,
-      exhibitNumber: "03",
-      evidence: {
-        problem: "As software projects grow, circular imports, hidden symbol couplings, and unmonitored architectural smells degrade codebase maintainability and introduce cascading refactoring bugs.",
-        solution: "Engineered a deterministic analysis pipeline that scans repository files, extracts intra-module symbol references via AST, and builds directed dependency graphs to detect cycles and tight couplings.",
-        architectureSteps: [
-          { phase: "01", name: "Repository Scanner", desc: "Recursively indexes project hierarchy, filtering AST-parseable Python source modules." },
-          { phase: "02", name: "Symbol Resolution", desc: "Extracts function definitions, classes, global references, and explicit imports across modules." },
-          { phase: "03", name: "Dependency Graph", desc: "Constructs a directed graph of inter-module dependencies and detects circular import chains." },
-          { phase: "04", name: "Diagnostics Output", desc: "Generates structured JSON and terminal diagnostics detailing architectural smells." }
-        ],
-        highlights: [
-          "FastAPI backend with TypeScript frontend and Celery worker architecture.",
-          "Deterministic symbol traversal eliminates non-deterministic hallucination risks.",
-          "Graph-based cycle detection identifies circular imports before deployment."
-        ]
+      "id": "reclaim-revenue-recovery",
+      "title": "RECLAIM: Revenue Recovery Agent",
+      "subtitle": "Policy-Gated Payment Recovery in Test Mode",
+      "category": "backend",
+      "categoryLabel": "Backend & Systems",
+      "accentColor": "#7c3aed",
+      "accentGlow": "rgba(124, 58, 237, 0.15)",
+      "status": "COMPLETED",
+      "githubRepo": "RECLAIM",
+      "githubUrl": "https://github.com/Bhargav99bro/RECLAIM",
+      "liveDemo": null,
+      "shortDesc": "A FastAPI service separates failure diagnosis from the decision to retry, records the audit trail, and counts recovery only after a verified settlement.",
+      "techStack": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy",
+        "SQLite",
+        "Razorpay (test mode)"
+      ],
+      "featured": false,
+      "exhibitNumber": "04",
+      "evidence": {
+        "problem": "A generated payment link does not prove that revenue was recovered.",
+        "solution": "Deterministic policy gates, idempotency and settlement-event deduplication keep recovery actions and reported outcomes separate."
       }
     },
     {
-      id: "reclaim-revenue-recovery",
-      title: "RECLAIM: Revenue Recovery Agent",
-      subtitle: "Autonomous Payment Dropoff Recovery & Transaction Workflow Engine",
-      category: "backend",
-      categoryLabel: "Backend & Systems",
-      accentColor: "#7c3aed", // Deep Violet
-      accentGlow: "rgba(124, 58, 237, 0.15)",
-      status: "COMPLETED",
-      githubRepo: "RECLAIM",
-      githubUrl: "https://github.com/Bhargav99bro/RECLAIM",
-      liveDemo: null,
-      shortDesc: "RECLAIM diagnoses failed payments and checks recovery policies before creating Razorpay payment links in test mode.",
-      techStack: ["Python", "FastAPI / Backend", "Payment Gateways", "SQLite", "Recovery Workflows"],
-      featured: false,
-      exhibitNumber: "04",
-      evidence: {
-        problem: "Failed and dropped payment transactions in e-commerce lead to lost merchant revenue and poor customer recovery flows.",
-        solution: "Engineered an autonomous recovery backend that analyzes transaction failures, enforces policy guardrails, and generates test-mode payment links while maintaining transaction integrity.",
-        architectureSteps: [
-          { phase: "01", name: "Dropoff Ingestion", desc: "Captures failed transaction events and payload metadata." },
-          { phase: "02", name: "Policy Evaluation", desc: "Evaluates recovery eligibility against deterministic safety guardrails." },
-          { phase: "03", name: "Recovery Action", desc: "Dispatches dynamic payment recovery links to initiate transaction retry." },
-          { phase: "04", name: "State Ledger", desc: "Updates database ledger and logs transaction resolution lifecycle." }
-        ],
-        highlights: [
-          "Autonomous payment dropoff diagnosis and recovery workflow.",
-          "Deterministic policy guardrails ensuring accounting safety."
-        ]
+      "id": "codebase-intelligence-engine",
+      "title": "Codebase Intelligence Engine",
+      "subtitle": "Repository Indexing & Dependency Analysis",
+      "category": "systems",
+      "categoryLabel": "Compiler Tools & Static Analysis",
+      "accentColor": "#2563eb",
+      "accentGlow": "rgba(37, 99, 235, 0.15)",
+      "status": "COMPLETED",
+      "githubRepo": "codebase-intelligence-engine",
+      "githubUrl": "https://github.com/Bhargav99bro/codebase-intelligence-engine",
+      "liveDemo": null,
+      "shortDesc": "Asynchronously indexes repositories with Tree-sitter and exposes searchable symbols, complexity metrics, dependency graphs and impact analysis.",
+      "techStack": [
+        "Python",
+        "FastAPI",
+        "TypeScript",
+        "Tree-sitter",
+        "PostgreSQL",
+        "Celery",
+        "Redis",
+        "Docker"
+      ],
+      "featured": true,
+      "exhibitNumber": "03",
+      "evidence": {
+        "problem": "As a repository grows, it gets harder to trace what depends on a file before changing it.",
+        "solution": "Background workers index source symbols and directed dependencies. The React interface exposes complexity, circular imports and paths through the graph."
+      }
+    },
+    {
+      "id": "application-tracker",
+      "title": "MERN Application Tracker",
+      "subtitle": "Application Records & Stage Filtering",
+      "category": "backend",
+      "categoryLabel": "Full Stack & Backend",
+      "exhibitNumber": "07",
+      "status": "COMPLETED",
+      "githubRepo": "frigga-mern-application-tracker",
+      "githubUrl": "https://github.com/Bhargav99bro/frigga-mern-application-tracker",
+      "guideUrl": "https://github.com/Bhargav99bro/frigga-mern-application-tracker#readme",
+      "shortDesc": "Track applications, edit details and filter by stage. The browser workflow was smoke-tested against MongoDB separately from automated in-memory API tests.",
+      "techStack": [
+        "MongoDB",
+        "Express",
+        "React",
+        "Node.js",
+        "API Testing"
+      ],
+      "steps": [
+        "React form",
+        "Express API",
+        "MongoDB"
+      ],
+      "evidence": {
+        "problem": "A changing list of applications needs shareable status and persistent records.",
+        "solution": "Save records through the API; verify that updates, filters and persistence still work in the browser after restart."
+      }
+    },
+    {
+      "id": "tiffin-android",
+      "title": "Tiffin Android Demo",
+      "subtitle": "Simulated Trial & Subscription State",
+      "category": "mobile",
+      "categoryLabel": "Android",
+      "exhibitNumber": "08",
+      "status": "COMPLETED",
+      "githubRepo": "tiffin-android-assessment",
+      "githubUrl": "https://github.com/Bhargav99bro/tiffin-android-assessment",
+      "guideUrl": "https://github.com/Bhargav99bro/tiffin-android-assessment#readme",
+      "shortDesc": "A Kotlin/Compose prototype of starting a demo trial and reopening the app with its state intact. No live billing or payment SDK.",
+      "techStack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Android",
+        "Persistence"
+      ],
+      "steps": [
+        "Trial screen",
+        "State transition",
+        "Reopen app"
+      ],
+      "evidence": {
+        "problem": "A simulated trial should remain active after the app is restarted.",
+        "solution": "The demo stores local trial state; force-stop and reopen checks confirmed persistence on Android."
+      }
+    },
+    {
+      "id": "ai-code-quality-analyzer",
+      "title": "AI Code Quality Analyzer",
+      "subtitle": "Rule-Based Checks & Machine Learning",
+      "category": "aiml",
+      "categoryLabel": "Applied AI & DevTools",
+      "accentColor": "#e05a3e",
+      "accentGlow": "rgba(224, 90, 62, 0.15)",
+      "status": "COMPLETED",
+      "githubRepo": "AI-Code-Quality-Analyzer",
+      "githubUrl": "https://github.com/Bhargav99bro/AI-Code-Quality-Analyzer",
+      "liveDemo": null,
+      "guideUrl": "https://github.com/Bhargav99bro/AI-Code-Quality-Analyzer#readme",
+      "shortDesc": "The Streamlit app checks naming and debug prints, estimates time complexity and predicts a code quality score from source features.",
+      "techStack": [
+        "Python",
+        "Streamlit",
+        "scikit-learn",
+        "Static Analysis",
+        "Code Metrics"
+      ],
+      "featured": true,
+      "exhibitNumber": "01",
+      "evidence": {
+        "problem": "A quality score alone gives developers little guidance on what to change.",
+        "solution": "I paired rule-based suggestions with a model that uses counts of lines, loops, print calls, functions and unclear variable names."
+      }
+    },
+    {
+      "id": "sorting-visualizer-cpp",
+      "title": "C++ Console Sorting Visualizer",
+      "subtitle": "Algorithm Engine with Real-Time ANSI Terminal Rendering",
+      "category": "systems",
+      "categoryLabel": "Systems & Algorithms (C++)",
+      "accentColor": "#059669",
+      "accentGlow": "rgba(5, 150, 105, 0.15)",
+      "status": "COMPLETED",
+      "githubRepo": "sorting-visualizer-cpp",
+      "githubUrl": "https://github.com/Bhargav99bro/sorting-visualizer-cpp",
+      "liveDemo": null,
+      "images": [
+        "assets/images/projects/sorting1.png",
+        "assets/images/projects/sorting2.png"
+      ],
+      "shortDesc": "Choose bubble, selection, insertion or quick sort and watch a random array change as colored bars in the terminal.",
+      "techStack": [
+        "C++",
+        "Data Structures",
+        "Algorithms",
+        "ANSI Terminal Engine",
+        "ASCII Visualization"
+      ],
+      "featured": true,
+      "exhibitNumber": "02",
+      "evidence": {
+        "problem": "A sorted result hides the intermediate steps that distinguish sorting algorithms.",
+        "solution": "I redraw the array as horizontal ASCII bars and let the viewer adjust the animation speed."
       }
     }
   ],
-
-  // Skills organized strictly by real project evidence
-  skillsWithEvidence: [
+  "skillsWithEvidence": [
     {
-      skill: "Python",
-      domain: "Languages & Backends",
-      evidence: "Used for source feature extraction (AI Code Quality Analyzer), AST analysis (Codebase Intelligence Engine) and autonomous transaction workflows (RECLAIM).",
-      projects: ["AI Code Quality Analyzer", "Codebase Intelligence Engine", "RECLAIM"]
+      "skill": "Python and SQL",
+      "domain": "Backend and data",
+      "evidence": "DataGate validates batch data before SQLite reporting; RECLAIM records settlement-backed recovery.",
+      "projects": [
+        "DataGate",
+        "RECLAIM"
+      ]
     },
     {
-      skill: "C++",
-      domain: "Systems & Algorithms",
-      evidence: "Implemented in-place algorithm execution, ANSI terminal frame buffers, contiguous memory layouts, and adjustable animation speed in Sorting Visualizer C++.",
-      projects: ["Sorting Visualizer C++"]
+      "skill": "Static analysis and parsing",
+      "domain": "Developer tools",
+      "evidence": "Codebase Intelligence Engine indexes symbols and dependencies across languages.",
+      "projects": [
+        "Codebase Intelligence Engine"
+      ]
     },
     {
-      skill: "Machine Learning & scikit-learn",
-      domain: "Applied AI",
-      evidence: "Engineered feature extraction pipelines from abstract syntax trees and trained a model to predict code quality.",
-      projects: ["AI Code Quality Analyzer"]
+      "skill": "Machine learning and model APIs",
+      "domain": "Applied AI",
+      "evidence": "Pair explainable counts with model estimates in the analyzer; use configured image models in Framecraft.",
+      "projects": [
+        "AI Code Quality Analyzer",
+        "Framecraft"
+      ]
     },
     {
-      skill: "AST & Static Analysis",
-      domain: "Compilers & Developer Tools",
-      evidence: "Traversed Python Abstract Syntax Trees to extract cyclomatic complexity, call graphs, and module import dependencies.",
-      projects: ["AI Code Quality Analyzer", "Codebase Intelligence Engine"]
+      "skill": "React and Node.js",
+      "domain": "Full stack",
+      "evidence": "Create, edit and filter MongoDB-backed records from the React interface.",
+      "projects": [
+        "MERN Application Tracker"
+      ]
     },
     {
-      skill: "Backend & Systems Architecture",
-      domain: "System Design",
-      evidence: "Designed transaction recovery pipelines, database persistence, and REST APIs with deterministic state management.",
-      projects: ["RECLAIM", "Codebase Intelligence Engine"]
+      "skill": "Kotlin and Jetpack Compose",
+      "domain": "Mobile",
+      "evidence": "Test Android trial-state persistence after reopening the app.",
+      "projects": [
+        "Tiffin Android Demo"
+      ]
     },
     {
-      skill: "JavaScript (ES6+) & Modern Web",
-      domain: "Frontend Engineering",
-      evidence: "Engineered interactive canvas visualizers, GitHub API synchronizer, theme management, and dynamic UI state without heavy frameworks.",
-      projects: ["Portfolio Canvas System"]
+      "skill": "C++",
+      "domain": "Algorithms",
+      "evidence": "Compare incremental sorting steps with a shared ANSI terminal renderer.",
+      "projects": [
+        "C++ Console Sorting Visualizer"
+      ]
     }
   ],
-
-  education: {
-    degree: "Bachelor of Engineering in Computer Science & Engineering (Artificial Intelligence & Machine Learning)",
-    institution: "PES College of Engineering, Mandya",
-    location: "Karnataka, India",
-    period: "2022 — 2026",
-    focus: "Data Structures & Algorithms, Machine Learning, Operating Systems, Database Management Systems, Computer Networks."
+  "education": {
+    "degree": "Bachelor of Engineering in Computer Science & Engineering (Artificial Intelligence & Machine Learning)",
+    "institution": "PES College of Engineering, Mandya",
+    "location": "Karnataka, India",
+    "period": "2023–2027 (expected)",
+    "focus": "Data Structures & Algorithms, Machine Learning, Operating Systems, Database Management Systems, Computer Networks."
   }
 };
 
