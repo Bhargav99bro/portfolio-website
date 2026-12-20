@@ -97,3 +97,12 @@
  .ring07,.panel07{transition:none}
 }
 
+
+/* An eight-card orbit needs room so neighbouring glass panels do not overlap the active face. */
+#exhibits .ring07{--radius:calc(var(--panel)*1.39)}
+.card-flow07{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:stretch;width:100%;list-style:none;margin:0;padding:clamp(8px,2vw,20px)}
+.card-flow07 li{display:grid;align-content:center;justify-items:center;gap:8px;min-height:58px;min-width:0;padding:7px 3px;text-align:center;border:1px solid #f2ede527;border-radius:6px;background:linear-gradient(135deg,#7426353a,#181418);font:500 clamp(10px,1vw,14px)/1.25 Manrope,sans-serif;color:#f2ede5}
+.card-flow07 li b{font:500 10px/1 'IBM Plex Mono',monospace;color:#ff8a98}
+@media(max-width:820px){
+ .controls07 .morph-pills-indicator{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+}

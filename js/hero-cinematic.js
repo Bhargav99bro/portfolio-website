@@ -190,15 +190,15 @@ document.addEventListener('DOMContentLoaded',()=>{
   const pills=[...gallery.querySelectorAll('.morph-pill')], announce=gallery.querySelector('.announce07')
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   let index=0,position=0,animation,drag,block=false
-  const count=panels.length,wrap=i=>(i%count+count)%count
+  const count=panels.length,angle=360/count,wrap=i=>(i%count+count)%count
   function render(value){
     position=value
     const arc=reduced.matches?0:Math.sin(Math.PI*(position%1))
-    rail.style.transform='translateZ(calc(-1 * var(--radius) - '+(arc*arc*5)+'px)) rotateY('+(-90*position)+'deg)'
+    rail.style.transform='translateZ(calc(-1 * var(--radius) - '+(arc*arc*5)+'px)) rotateY('+(-angle*position)+'deg)'
     panels.forEach((card,i)=>{
-      const delta=(i-position)*Math.PI/2,face=Math.cos(delta)
+      const delta=(i-position)*angle*Math.PI/180,face=Math.cos(delta)
       card.style.transform='rotateY('+(-49*Math.sin(delta))+'deg)'
-      card.style.opacity=Math.max(0,Math.min(1,.62+face*.66))
+      card.style.opacity=Math.max(0,Math.min(1,.39+face*.64))
     })
   }
   const terminal=document.querySelector('.terminal11')
@@ -231,12 +231,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!readout.inert)setPanel(false)})
   function syncTerminal(card){
     const text=q=>card.querySelector(q).textContent.trim().replace(/\s+/g,' ')
-    terminal.querySelector('small').textContent='EXHIBIT '+text('.meta07 b')+' / 04'
+    terminal.querySelector('small').textContent='EXHIBIT '+text('.meta07 b')+' / '+String(count).padStart(2,'0')
     terminal.querySelector('h3').textContent=text('h3')
     terminal.querySelector('p').textContent=text('.cinematic-project-desc')
     terminal.querySelector('strong').textContent=text('.meta07 span')
     terminal.querySelector('.stack11').textContent=[...card.querySelectorAll('.cap-pill')].map(el=>el.textContent.trim()).join(' · ')
-    terminal.querySelector('.study11').href=card.querySelector('.meta07 a').href
+    const detail=card.querySelector('.meta07 a'), shortcut=terminal.querySelector('.study11')
+    shortcut.href=detail.href
+    shortcut.textContent=detail.textContent
     terminal.dataset.project=card.id
   }
   const railHeader=document.getElementById('tacticalHeader')
@@ -280,6 +282,20 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(e.target.closest('.panel07'))gallery.focus({preventScroll:true})
     select(index+(e.key==='ArrowRight'?1:-1))
   })
+  // Treat a horizontal trackpad gesture as one step, leaving vertical page scroll alone.
+  let wheelAmount=0,lastWheel=-Infinity,wheelStepped=false
+  gallery.addEventListener('wheel',e=>{
+    if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY)||!e.deltaX)return
+    e.preventDefault()
+    if(e.timeStamp-lastWheel>280){wheelAmount=0;wheelStepped=false}
+    lastWheel=e.timeStamp
+    if(wheelStepped)return
+    wheelAmount+=e.deltaX*(e.deltaMode===1?16:e.deltaMode===2?gallery.clientWidth:1)
+    if(Math.abs(wheelAmount)>=36){
+      wheelStepped=true
+      select(index+Math.sign(wheelAmount))
+    }
+  },{passive:false})
   const pad=gallery.querySelector('.depth07')
   pad.addEventListener('dragstart',e=>e.preventDefault())
   pad.addEventListener('pointerdown',e=>{

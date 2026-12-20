@@ -51,7 +51,7 @@
   const curve=n=>{n=Math.max(0,Math.min(1,n));return n*n*(3-2*n)}
   // Chapter boundaries are measured only when the existing layout observer fires.
   const meter=document.getElementById('progress13')
-  const names=['Awakening','The Exhibition','The Intelligence Core','The Engineering Archive','Beyond the Systems','Open Channel']
+  const names=['Awakening','The Exhibition','The Intelligence Core','The Engineering Journey','Beyond the Systems','Open Channel']
   const chapters=['hero','exhibits','passage3','passage4','passage5','passage6'].map(id=>document.getElementById(id))
   const ticks=[...meter.querySelectorAll('i')]
   let limits=[],current=-1

@@ -1,4 +1,4 @@
-/** Verified, public project records used by the BHARGAV.OS project archive. */
+/** Verified, public project records used by the BHARGAV.OS project directory. */
 window.PORTFOLIO_DATA = {
   "profile": {
     "name": "Bhargav B S",
@@ -13,6 +13,118 @@ window.PORTFOLIO_DATA = {
     "location": "Karnataka, India"
   },
   "completedProjects": [
+    {
+      "id": "ai-code-quality-analyzer",
+      "title": "AI Code Quality Analyzer",
+      "subtitle": "Rule-Based Checks & Machine Learning",
+      "category": "aiml",
+      "categoryLabel": "Applied AI & DevTools",
+      "accentColor": "#e05a3e",
+      "accentGlow": "rgba(224, 90, 62, 0.15)",
+      "status": "COMPLETED",
+      "githubRepo": "AI-Code-Quality-Analyzer",
+      "githubUrl": "https://github.com/Bhargav99bro/AI-Code-Quality-Analyzer",
+      "liveDemo": null,
+      "guideUrl": "https://github.com/Bhargav99bro/AI-Code-Quality-Analyzer#readme",
+      "shortDesc": "The Streamlit app checks naming and debug prints, estimates time complexity and predicts a code quality score from source features.",
+      "techStack": [
+        "Python",
+        "Streamlit",
+        "scikit-learn",
+        "Static Analysis",
+        "Code Metrics"
+      ],
+      "exhibitNumber": "01",
+      "evidence": {
+        "problem": "A quality score alone gives developers little guidance on what to change.",
+        "solution": "I paired rule-based suggestions with a model that uses counts of lines, loops, print calls, functions and unclear variable names."
+      }
+    },
+    {
+      "id": "sorting-visualizer-cpp",
+      "title": "C++ Console Sorting Visualizer",
+      "subtitle": "Algorithm Engine with Real-Time ANSI Terminal Rendering",
+      "category": "systems",
+      "categoryLabel": "Systems & Algorithms (C++)",
+      "accentColor": "#059669",
+      "accentGlow": "rgba(5, 150, 105, 0.15)",
+      "status": "COMPLETED",
+      "githubRepo": "sorting-visualizer-cpp",
+      "githubUrl": "https://github.com/Bhargav99bro/sorting-visualizer-cpp",
+      "liveDemo": null,
+      "images": [
+        "assets/images/projects/sorting1.png",
+        "assets/images/projects/sorting2.png"
+      ],
+      "shortDesc": "Choose bubble, selection, insertion or quick sort and watch a random array change as colored bars in the terminal.",
+      "techStack": [
+        "C++",
+        "Data Structures",
+        "Algorithms",
+        "ANSI Terminal Engine",
+        "ASCII Visualization"
+      ],
+      "exhibitNumber": "02",
+      "evidence": {
+        "problem": "A sorted result hides the intermediate steps that distinguish sorting algorithms.",
+        "solution": "I redraw the array as horizontal ASCII bars and let the viewer adjust the animation speed."
+      }
+    },
+    {
+      "id": "codebase-intelligence-engine",
+      "title": "Codebase Intelligence Engine",
+      "subtitle": "Repository Indexing & Dependency Analysis",
+      "category": "systems",
+      "categoryLabel": "Compiler Tools & Static Analysis",
+      "accentColor": "#2563eb",
+      "accentGlow": "rgba(37, 99, 235, 0.15)",
+      "status": "COMPLETED",
+      "githubRepo": "codebase-intelligence-engine",
+      "githubUrl": "https://github.com/Bhargav99bro/codebase-intelligence-engine",
+      "liveDemo": null,
+      "shortDesc": "Asynchronously indexes repositories with Tree-sitter and exposes searchable symbols, complexity metrics, dependency graphs and impact analysis.",
+      "techStack": [
+        "Python",
+        "FastAPI",
+        "TypeScript",
+        "Tree-sitter",
+        "PostgreSQL",
+        "Celery",
+        "Redis",
+        "Docker"
+      ],
+      "exhibitNumber": "03",
+      "evidence": {
+        "problem": "As a repository grows, it gets harder to trace what depends on a file before changing it.",
+        "solution": "Background workers index source symbols and directed dependencies. The React interface exposes complexity, circular imports and paths through the graph."
+      }
+    },
+    {
+      "id": "reclaim-revenue-recovery",
+      "title": "RECLAIM: Revenue Recovery Agent",
+      "subtitle": "Policy-Gated Payment Recovery in Test Mode",
+      "category": "backend",
+      "categoryLabel": "Backend & Systems",
+      "accentColor": "#7c3aed",
+      "accentGlow": "rgba(124, 58, 237, 0.15)",
+      "status": "COMPLETED",
+      "githubRepo": "RECLAIM",
+      "githubUrl": "https://github.com/Bhargav99bro/RECLAIM",
+      "liveDemo": null,
+      "shortDesc": "A FastAPI service separates failure diagnosis from the decision to retry, records the audit trail, and counts recovery only after a verified settlement.",
+      "techStack": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy",
+        "SQLite",
+        "Razorpay (test mode)"
+      ],
+      "exhibitNumber": "04",
+      "evidence": {
+        "problem": "A generated payment link does not prove that revenue was recovered.",
+        "solution": "Deterministic policy gates, idempotency and settlement-event deduplication keep recovery actions and reported outcomes separate."
+      }
+    },
     {
       "id": "datagate",
       "title": "DataGate",
@@ -70,63 +182,6 @@ window.PORTFOLIO_DATA = {
       }
     },
     {
-      "id": "reclaim-revenue-recovery",
-      "title": "RECLAIM: Revenue Recovery Agent",
-      "subtitle": "Policy-Gated Payment Recovery in Test Mode",
-      "category": "backend",
-      "categoryLabel": "Backend & Systems",
-      "accentColor": "#7c3aed",
-      "accentGlow": "rgba(124, 58, 237, 0.15)",
-      "status": "COMPLETED",
-      "githubRepo": "RECLAIM",
-      "githubUrl": "https://github.com/Bhargav99bro/RECLAIM",
-      "liveDemo": null,
-      "shortDesc": "A FastAPI service separates failure diagnosis from the decision to retry, records the audit trail, and counts recovery only after a verified settlement.",
-      "techStack": [
-        "Python",
-        "FastAPI",
-        "SQLAlchemy",
-        "SQLite",
-        "Razorpay (test mode)"
-      ],
-      "featured": false,
-      "exhibitNumber": "04",
-      "evidence": {
-        "problem": "A generated payment link does not prove that revenue was recovered.",
-        "solution": "Deterministic policy gates, idempotency and settlement-event deduplication keep recovery actions and reported outcomes separate."
-      }
-    },
-    {
-      "id": "codebase-intelligence-engine",
-      "title": "Codebase Intelligence Engine",
-      "subtitle": "Repository Indexing & Dependency Analysis",
-      "category": "systems",
-      "categoryLabel": "Compiler Tools & Static Analysis",
-      "accentColor": "#2563eb",
-      "accentGlow": "rgba(37, 99, 235, 0.15)",
-      "status": "COMPLETED",
-      "githubRepo": "codebase-intelligence-engine",
-      "githubUrl": "https://github.com/Bhargav99bro/codebase-intelligence-engine",
-      "liveDemo": null,
-      "shortDesc": "Asynchronously indexes repositories with Tree-sitter and exposes searchable symbols, complexity metrics, dependency graphs and impact analysis.",
-      "techStack": [
-        "Python",
-        "FastAPI",
-        "TypeScript",
-        "Tree-sitter",
-        "PostgreSQL",
-        "Celery",
-        "Redis",
-        "Docker"
-      ],
-      "featured": true,
-      "exhibitNumber": "03",
-      "evidence": {
-        "problem": "As a repository grows, it gets harder to trace what depends on a file before changing it.",
-        "solution": "Background workers index source symbols and directed dependencies. The React interface exposes complexity, circular imports and paths through the graph."
-      }
-    },
-    {
       "id": "application-tracker",
       "title": "MERN Application Tracker",
       "subtitle": "Application Records & Stage Filtering",
@@ -181,65 +236,6 @@ window.PORTFOLIO_DATA = {
       "evidence": {
         "problem": "A simulated trial should remain active after the app is restarted.",
         "solution": "The demo stores local trial state; force-stop and reopen checks confirmed persistence on Android."
-      }
-    },
-    {
-      "id": "ai-code-quality-analyzer",
-      "title": "AI Code Quality Analyzer",
-      "subtitle": "Rule-Based Checks & Machine Learning",
-      "category": "aiml",
-      "categoryLabel": "Applied AI & DevTools",
-      "accentColor": "#e05a3e",
-      "accentGlow": "rgba(224, 90, 62, 0.15)",
-      "status": "COMPLETED",
-      "githubRepo": "AI-Code-Quality-Analyzer",
-      "githubUrl": "https://github.com/Bhargav99bro/AI-Code-Quality-Analyzer",
-      "liveDemo": null,
-      "guideUrl": "https://github.com/Bhargav99bro/AI-Code-Quality-Analyzer#readme",
-      "shortDesc": "The Streamlit app checks naming and debug prints, estimates time complexity and predicts a code quality score from source features.",
-      "techStack": [
-        "Python",
-        "Streamlit",
-        "scikit-learn",
-        "Static Analysis",
-        "Code Metrics"
-      ],
-      "featured": true,
-      "exhibitNumber": "01",
-      "evidence": {
-        "problem": "A quality score alone gives developers little guidance on what to change.",
-        "solution": "I paired rule-based suggestions with a model that uses counts of lines, loops, print calls, functions and unclear variable names."
-      }
-    },
-    {
-      "id": "sorting-visualizer-cpp",
-      "title": "C++ Console Sorting Visualizer",
-      "subtitle": "Algorithm Engine with Real-Time ANSI Terminal Rendering",
-      "category": "systems",
-      "categoryLabel": "Systems & Algorithms (C++)",
-      "accentColor": "#059669",
-      "accentGlow": "rgba(5, 150, 105, 0.15)",
-      "status": "COMPLETED",
-      "githubRepo": "sorting-visualizer-cpp",
-      "githubUrl": "https://github.com/Bhargav99bro/sorting-visualizer-cpp",
-      "liveDemo": null,
-      "images": [
-        "assets/images/projects/sorting1.png",
-        "assets/images/projects/sorting2.png"
-      ],
-      "shortDesc": "Choose bubble, selection, insertion or quick sort and watch a random array change as colored bars in the terminal.",
-      "techStack": [
-        "C++",
-        "Data Structures",
-        "Algorithms",
-        "ANSI Terminal Engine",
-        "ASCII Visualization"
-      ],
-      "featured": true,
-      "exhibitNumber": "02",
-      "evidence": {
-        "problem": "A sorted result hides the intermediate steps that distinguish sorting algorithms.",
-        "solution": "I redraw the array as horizontal ASCII bars and let the viewer adjust the animation speed."
       }
     }
   ],

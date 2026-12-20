@@ -8,7 +8,7 @@
  * - Dynamic Section-to-Section Atmosphere Transitions
  * - Interactive C++ ANSI Terminal Sorting Algorithm Player
  * - Subtle Magnetic Desktop Cursor Dot
- * - Dynamic GitHub-Driven Work Archive & Filter Engine
+ * - GitHub project directory and filters
  * - Command Palette (⌘K / Ctrl+K)
  * - Theme Switcher (Warm Editorial Light & Obsidian Dark)
  * - 1-Click Clipboard Email Copy
@@ -239,11 +239,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     { label: 'Exhibit 02: C++ Sorting Visualizer', badge: 'Exhibit', action: () => scrollToSection('exhibit-02') },
     { label: 'Exhibit 03: Codebase Intelligence Engine', badge: 'Repo', action: () => scrollToSection('exhibit-03') },
     { label: 'Exhibit 04: RECLAIM Revenue Recovery Backend', badge: 'Backend', action: () => scrollToSection('exhibit-04') },
-    { label: 'Explore All Architecture & Engineering Projects', badge: 'Archive', action: () => window.location.href = 'projects.html' },
+    { label: 'Exhibit 05: DataGate', badge: 'Exhibit', action: () => scrollToSection('exhibit-05') },
+    { label: 'Exhibit 06: Framecraft', badge: 'Exhibit', action: () => scrollToSection('exhibit-06') },
+    { label: 'Exhibit 07: MERN Application Tracker', badge: 'Exhibit', action: () => scrollToSection('exhibit-07') },
+    { label: 'Exhibit 08: Tiffin Android Demo', badge: 'Exhibit', action: () => scrollToSection('exhibit-08') },
+    { label: 'Browse All Projects', badge: 'Projects', action: () => window.location.href = 'projects.html' },
     { label: 'Open Channel', badge: 'Contact', action: () => scrollToSection('contact') },
     { label: 'Download Resume (PDF)', badge: 'File', action: () => window.open('assets/resume/bhargav_resume.pdf', '_blank') },
     { label: 'Open GitHub Profile (Bhargav99bro)', badge: 'GitHub', action: () => window.open('https://github.com/Bhargav99bro', '_blank') },
-    { label: 'Open LinkedIn Profile', badge: 'LinkedIn', action: () => window.open('https://www.linkedin.com/in/bhargav-b-s-916a39340/', '_blank') }
+    { label: 'Open LinkedIn Profile', badge: 'LinkedIn', action: () => window.open('https://www.linkedin.com/in/bhargav-b-s/', '_blank') }
   ];
 
   let selectedIndex = 0;
@@ -262,7 +266,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
 
-    if (/^exhibit-0[1-4]$/.test(id)) {
+    if (/^exhibit-0[1-8]$/.test(id)) {
       document.getElementById('morphPill' + (Number(id.slice(-1)) - 1))?.click()
       return scrollToSection('exhibits')
     }
