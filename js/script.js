@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     { label: 'Exhibit 08: Tiffin Android Demo', badge: 'Exhibit', action: () => scrollToSection('exhibit-08') },
     { label: 'Browse All Projects', badge: 'Projects', action: () => window.location.href = 'projects.html' },
     { label: 'Open Channel', badge: 'Contact', action: () => scrollToSection('contact') },
-    { label: 'Download Resume (PDF)', badge: 'File', action: () => window.open('assets/resume/bhargav_resume.pdf', '_blank') },
+    { label: 'Download Resume (PDF)', badge: 'File', action: () => window.open('assets/resume/Bhargav%20B%20S.pdf', '_blank') },
     { label: 'Open GitHub Profile (Bhargav99bro)', badge: 'GitHub', action: () => window.open('https://github.com/Bhargav99bro', '_blank') },
     { label: 'Open LinkedIn Profile', badge: 'LinkedIn', action: () => window.open('https://www.linkedin.com/in/bhargav-b-s/', '_blank') }
   ];

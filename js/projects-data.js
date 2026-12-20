@@ -9,7 +9,7 @@ window.PORTFOLIO_DATA = {
     "github": "https://github.com/Bhargav99bro",
     "linkedin": "https://www.linkedin.com/in/bhargav-b-s/",
     "portfolioUrl": "https://bhargav99bro.github.io/portfolio-website/",
-    "resumeUrl": "assets/resume/bhargav_resume.pdf",
+    "resumeUrl": "assets/resume/Bhargav%20B%20S.pdf",
     "location": "Karnataka, India"
   },
   "completedProjects": [
