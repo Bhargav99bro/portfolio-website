@@ -191,14 +191,19 @@ document.addEventListener('DOMContentLoaded',()=>{
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   let index=0,position=0,animation,drag,block=false
   const count=panels.length,angle=360/count,wrap=i=>(i%count+count)%count
-  function render(value){
-    position=value
-    const arc=reduced.matches?0:Math.sin(Math.PI*(position%1))
-    rail.style.transform='translateZ(calc(-1 * var(--radius) - '+(arc*arc*5)+'px)) rotateY('+(-angle*position)+'deg)'
+  // Use the same angular step for the glass mounts and the rotation controller.
+  // At rest, the active mount exactly cancels the rail and its glass has no tilt.
+  panels.forEach((card,i)=>card.parentElement.style.setProperty('--angle',i*angle+'deg'))
+  function render(value,settled=false){
+    position=settled?Math.round(value):value
+    const step=settled?wrap(position):position
+    const arc=settled||reduced.matches?0:Math.sin(Math.PI*(position%1))
+    rail.style.transform='translateZ(calc(-1 * var(--radius) - '+(arc*arc*5)+'px)) rotateY('+(-angle*step)+'deg)'
     panels.forEach((card,i)=>{
+      const straight=settled&&i===step
       const delta=(i-position)*angle*Math.PI/180,face=Math.cos(delta)
-      card.style.transform='rotateY('+(-49*Math.sin(delta))+'deg)'
-      card.style.opacity=Math.max(0,Math.min(1,.39+face*.64))
+      card.style.transform=straight?'none':'rotateY('+(-49*Math.sin(delta))+'deg)'
+      card.style.opacity=straight?1:Math.max(0,Math.min(1,.39+face*.64))
     })
   }
   const terminal=document.querySelector('.terminal11')
@@ -269,9 +274,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     })
     syncTerminal(panels[active])
     announce.textContent=(active+1)+' of '+count+' · '+panels[active].querySelector('h3').textContent
-    if(immediate||reduced.matches||!window.gsap)return render(target)
+    if(immediate||reduced.matches||!window.gsap)return render(target,true)
     const frame={at:position}
-    animation=gsap.to(frame,{at:target,duration:.68,ease:'power3.inOut',onUpdate:()=>render(frame.at),onComplete:()=>render(target)})
+    animation=gsap.to(frame,{at:target,duration:.68,ease:'power3.inOut',onUpdate:()=>render(frame.at),onComplete:()=>render(target,true)})
   }
   pills.forEach((b,i)=>b.onclick=()=>{const delta=wrap(i-index);select(index+(delta>count/2?delta-count:delta))})
   gallery.querySelector('.next07').onclick=()=>select(index+1)
